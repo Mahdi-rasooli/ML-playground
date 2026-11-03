@@ -132,6 +132,21 @@ XGBoost sweep). The boss: on only 500 districts, stop carving at the right
 moment by watching a validation set, then see the test score slide after its
 peak, and how a big chisel with deep cuts memorises the 500 districts at once.
 
+## Level 12: The Magnet Table
+
+K-means as magnets over iron filings. 1,000 of the lesson's generated points
+lie on an isometric table; the player drags four magnets, then presses Assign
+(every filing swings to point at its nearest magnet, in its colour) and Update
+(every magnet slides to the middle of its filings), watching the spread J fall
+to the best grouping. Then the player tries to make k-means fail: a magnet
+nearest to no filings never moves, and a rare start (one in 1,500 random ones)
+settles in a worse valley, which is why scikit-learn uses k-means++, re-seeds
+empty clusters and restarts 12 times. After predicting what k = 3 does to four
+groups (it merges two), the player finds the elbow at k = 4. Last, the
+lesson's 850 bank customers: blue and amber clusters overlap on age and
+income, and the player changes the axes until Defaulted pulls them apart, with
+the 150 blanks that were filled with 0 ringed.
+
 ## Level 11: The Road Builder
 
 Support vector machines in three rounds. On an isometric table, the player

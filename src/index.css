@@ -1478,3 +1478,27 @@ p {
 @media (max-width: 560px) {
   .statue { height: 400px; min-height: 0; }
 }
+
+/* Level 12 */
+.filing { fill: none; stroke: var(--anatomy-mid); stroke-width: 1.3px; stroke-linecap: round; }
+.filing:not([class*="plan-"]) { stroke-width: 2.6px; }
+.filing.plan-1 { stroke: var(--plan-1); }
+.filing.plan-2 { stroke: var(--plan-2); }
+.filing.plan-3 { stroke: var(--plan-3); }
+.filing.plan-4 { stroke: var(--plan-4); }
+.dot { stroke: var(--anatomy-card); stroke-width: 0.5px; fill-opacity: 0.85; }
+.dot.plan-1 { fill: var(--plan-1); }
+.dot.plan-2 { fill: var(--plan-2); }
+.dot.plan-3 { fill: var(--plan-3); }
+.dot.plan-4 { fill: var(--plan-4); }
+.dot-ring { fill: none; stroke: var(--anatomy-strong); stroke-width: 0.9px; }
+.magnet-shadow { fill: var(--anatomy-strong); opacity: 0.12; }
+.magnet-svg { touch-action: none; cursor: grab; }
+.magnet-svg[data-holding] { cursor: grabbing; }
+.magnet-svg:focus { outline: none; }
+.magnet-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.axis-label { font-size: 13px; fill: var(--anatomy-hi); }
+.axis-tick { font-size: 11px; fill: var(--anatomy-mid); font-variant-numeric: tabular-nums; }
+.axis-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 8px 10px; }
+.axis-picks label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--anatomy-mid); }
+.axis-picks select { min-height: 40px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--anatomy-strong); font: inherit; }

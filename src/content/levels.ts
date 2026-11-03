@@ -51,7 +51,7 @@ export const WORLDS: World[] = [
     name: "Cluster Archipelago",
     question: "Finding groups with no answers given",
     levels: [
-      { id: "12", title: "K-Means Clustering", machine: "The Magnet Table", teaser: "Drop magnetic pucks over customers and watch them settle.", playable: false },
+      { id: "12", title: "K-Means Clustering", machine: "The Magnet Table", teaser: "Drop magnets over a table of iron filings, make k-means get stuck, then find what really split 850 bank customers.", playable: true },
       { id: "13", title: "Hierarchical Clustering", machine: "The Family Tree", teaser: "Merge bubbles into a tree, then cut it with a saw.", playable: false },
       { id: "14", title: "DBSCAN", machine: "The Crowd Detector", teaser: "Turn the radius dial and catch crowds of any shape.", playable: false },
     ],
