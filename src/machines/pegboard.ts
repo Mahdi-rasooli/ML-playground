@@ -366,6 +366,23 @@ export function makePegboard(spec: PegboardSpec) {
 
   const pegScreen = (point: Pt) => at([X(point.x), PLANE_Y, Z(point.y)]);
 
+  function markSvg(x: number, tone: "lit" | "blue" | "red" | "green", label?: string, drop = 0) {
+    const top = Z(ay.max) + 4;
+    const out = [L(k.segment([X(x), FACE_Y, Z(ay.min) - 4], [X(x), FACE_Y, top], P), { tone, dashed: true })];
+    if (label) out.push(k.faceTextSvg(k.sideMatrix([X(x) + 3, FACE_Y], top - 6 - drop, P, "left"), label, { size: 5, tone: "hi" }));
+    return out.join("");
+  }
+
+  function bandSvg(from: number, to: number, className: string) {
+    const corners: Point3[] = [
+      [X(ax.min), FACE_Y, Z(from)],
+      [X(ax.max), FACE_Y, Z(from)],
+      [X(ax.max), FACE_Y, Z(to)],
+      [X(ax.min), FACE_Y, Z(to)],
+    ];
+    return `<path class="${className}" d="${k.pathOf(corners.map(at), true)}"/>`;
+  }
+
   return {
     spec,
     P,
@@ -387,5 +404,7 @@ export function makePegboard(spec: PegboardSpec) {
     screenToX,
     screenDyToY,
     pegScreen,
+    markSvg,
+    bandSvg,
   };
 }

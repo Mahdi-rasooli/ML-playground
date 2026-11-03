@@ -1286,3 +1286,50 @@ p {
     min-height: 0;
   }
 }
+
+/* Level 08 */
+.impossible {
+  fill: var(--anatomy-red);
+  fill-opacity: 0.08;
+  stroke: none;
+}
+.twin-curve .strip-outer {
+  stroke: var(--anatomy-blue);
+}
+.ruler-bars {
+  display: grid;
+  gap: 8px;
+  margin-block: 10px 12px;
+}
+.ruler-bars > div {
+  display: grid;
+  grid-template-columns: 110px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ruler-bars strong {
+  color: var(--anatomy-strong);
+  text-align: end;
+}
+.gain-bar[data-tone="blue"] i {
+  background: var(--anatomy-blue);
+}
+.when-table {
+  width: 100%;
+  margin-block: 4px 12px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.when-table th,
+.when-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.when-table th {
+  color: var(--anatomy-muted);
+  font-weight: 560;
+}

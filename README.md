@@ -90,6 +90,17 @@ their predicted chance of leaving, and a gate the player slides to decide who
 gets a retention offer, before learning who actually left. A line near the
 break-even point (20%) saves twice as much as the default 50%.
 
+## Level 08: Twin Machines
+
+Linear and logistic regression on the same pegboard: 40 made-up yes/no points,
+a straight rod on springs and a blue S-curve, with red bands where the rod's
+answers are impossible as probabilities. The player predicts what five
+perfectly easy points far to the right will do, then adds them one at a time:
+the rod's boundary slides from 4.77 to 3.44 and it gets two more points
+wrong, while the S-curve doesn't move. A last round compares the two rulers:
+squared error can never charge more than 1, log loss charges 4.6 for a
+confident 1% miss.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**
