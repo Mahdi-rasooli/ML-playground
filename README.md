@@ -68,6 +68,17 @@ education until it gets a fair say, and the practice score rises from 28% to
 (cross-validation), predicts what K = 1 really scores on new customers, and
 sees why choosing K by peeking at the test set reports luck.
 
+## Level 06: The Sorting Machine
+
+A decision tree as a marble run. 140 patients roll from a hopper through
+question gates into bins, and the player builds the tree: choose a bin, pick a
+feature and threshold, watch the live information gain and the two groups it
+would make, then place the gate. The goal is a bin per drug in five questions
+or fewer. The machine then builds its own greedy tree (the same one
+scikit-learn grows), ranks every feature's best first question, and sorts 59
+of 60 new patients; the one miss sits just past a threshold placed halfway
+across an empty gap.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**

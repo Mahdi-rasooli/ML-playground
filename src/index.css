@@ -1091,3 +1091,141 @@ p {
 .chart-mark[data-tone="blue"] { stroke: var(--anatomy-blue); }
 .chart-mark-label[data-tone="accent"] { fill: var(--accent); }
 .chart-mark-label[data-tone="blue"] { fill: var(--anatomy-blue); }
+
+/* Level 06 */
+.iso {
+  --drug-0: #6b9bff;
+  --drug-1: #6be0a0;
+  --drug-2: #e07bff;
+  --drug-3: #ff8a65;
+  --drug-4: #f5b942;
+}
+.iso[data-theme="light"] {
+  --drug-0: #3e63dd;
+  --drug-1: #1f8a57;
+  --drug-2: #a43cc9;
+  --drug-3: #d9541e;
+  --drug-4: #c98a0b;
+}
+.marble { stroke: var(--anatomy-card); stroke-width: 0.5px; }
+.marble[data-flag] { stroke: var(--anatomy-red); stroke-width: 1.6px; }
+.marble.drug-0, .plan-dot.drug-0, .mix-part.drug-0 { fill: var(--drug-0); background: var(--drug-0); }
+.marble.drug-1, .plan-dot.drug-1, .mix-part.drug-1 { fill: var(--drug-1); background: var(--drug-1); }
+.marble.drug-2, .plan-dot.drug-2, .mix-part.drug-2 { fill: var(--drug-2); background: var(--drug-2); }
+.marble.drug-3, .plan-dot.drug-3, .mix-part.drug-3 { fill: var(--drug-3); background: var(--drug-3); }
+.marble.drug-4, .plan-dot.drug-4, .mix-part.drug-4 { fill: var(--drug-4); background: var(--drug-4); }
+.bin-glass {
+  fill: var(--anatomy-card);
+  fill-opacity: 0.35;
+  stroke: none;
+}
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.sort-svg .hit:hover {
+  fill: var(--accent);
+  fill-opacity: 0.08;
+}
+.mix {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+.mix-part {
+  display: block;
+  min-width: 2px;
+}
+.builder {
+  margin-block: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.builder-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--anatomy-strong);
+}
+.feature-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.feature-picks .dial-step[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.feature-picks .dial-step {
+  font: 600 12.5px/1.2 ui-sans-serif, system-ui, sans-serif;
+  padding: 6px;
+}
+.split-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-block: 8px;
+}
+.gain-bars {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.gain-bars li {
+  display: grid;
+  grid-template-columns: 120px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.gain-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line);
+  overflow: hidden;
+}
+.gain-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.bin-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 4px;
+  margin-block: 8px;
+}
+.bin-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--anatomy-text);
+  font: 12.5px/1.3 ui-sans-serif, system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+.bin-pick[aria-checked="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--anatomy-strong);
+}
+.bin-pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

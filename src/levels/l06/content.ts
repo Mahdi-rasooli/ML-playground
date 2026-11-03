@@ -1,0 +1,58 @@
+export const COPY = {
+  title: "The Sorting Machine",
+  lesson: "Lesson 06 · Decision Trees",
+  intro: {
+    heading: "Which drug worked for each patient?",
+    body: [
+      "140 patients each responded to one of five drugs. For each patient we know their age, sex, blood pressure, cholesterol and the sodium-to-potassium ratio (Na/K) in their blood.",
+      "This machine sorts patients like marbles. Each gate asks one yes/no question and sends a patient left (yes) or right (no) into a bin. Your job: place gates so that every bin ends up holding a single drug.",
+      "Messiness is measured by entropy, H. A bin of one drug has H = 0. All five drugs mixed evenly would be 2.32. Right now everyone is in one bin.",
+    ],
+    start: "Start sorting",
+  },
+  build: {
+    heading: "Build the tree",
+    body: "Choose a bin (click it on the machine, or use the bin buttons below), pick a question, and place a gate. The information gain shows how much messiness the question removes before you place it.",
+    target: "Can you sort everyone using 5 questions or fewer?",
+    pickBin: "Click a bin on the machine to start.",
+    gain: "Information gain",
+    yes: "yes",
+    no: "no",
+    place: "Place gate",
+    remove: "Remove this gate",
+    roll: "Roll the patients",
+    pure: "Every bin holds one drug.",
+    next: "Watch the machine build one",
+  },
+  machine: {
+    heading: "How the machine chooses",
+    body: "The machine is greedy. At every bin it tries every feature and every threshold, keeps the question with the highest information gain, and never looks back. Here is how good each feature's best first question is:",
+    after: "Sex is almost useless: its best split removes 0.014 bits. Na/K removes a full bit by sending every drug Y patient one way. Notice there's no scaling here: a gate looks at one feature at a time, so units don't matter, unlike the neighbours in level 05.",
+    next: "Test it",
+  },
+  predict: {
+    heading: "Predict before you look",
+    body: "The machine's tree sorts all 140 training patients perfectly, just like the strip in level 03 touched every car. How many of 60 new patients will it sort correctly?",
+    options: ["About all of them", "About 48 of 60", "About 30 of 60"],
+    answer: 0,
+  },
+  test: {
+    heading: "60 patients nobody has seen",
+    right: "You called it.",
+    wrong: "Surprising after level 03, isn't it?",
+    body: "59 of the 60, against 22 for always answering drug Y. A perfect training score isn't always overfitting: this dataset was generated from simple rules, and the tree found them.",
+    miss: "The one miss is marked in the drug Y bin. Their Na/K is 14.642. The gate asks Na/K ≤ 14.6155, a threshold the tree placed halfway between the training patients either side of the gap. This patient sits just past it. No tree can know where in an empty gap the real boundary lies.",
+    warning: "And a caution: 98% here means the tree recovered the rules that made the data. It is not medical advice, and real patients are never this tidy.",
+    finish: "Finish level",
+  },
+  done: {
+    heading: "Level complete",
+    lines: [
+      "A decision tree is a flowchart learned from data: one yes/no question per gate.",
+      "Each question is chosen greedily, to remove the most messiness (entropy) right now.",
+      "Trees are easy to read and need no scaling. Grown until every bin is pure, they can memorise noise, so on real data their depth must be limited.",
+    ],
+    map: "Back to the map",
+    replay: "Play again",
+  },
+};
