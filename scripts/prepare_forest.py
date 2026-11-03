@@ -5,7 +5,8 @@ Usage:
 
 Follows the lesson exactly: an 80/20 stratified split with random_state=42,
 no scaling. It records
-- the lone tree (random_state=42) and its test score for 15 seeds;
+- the lone tree (random_state=42), and the same tree replanted with seeds
+  0 to 14: its votes, its test score and how many measurements it used;
 - the lesson's hand-built jury of 50 trees, drawn with
   numpy.random.default_rng(42): each tree sees a bootstrap sample of the rows
   and 5 of the 30 measurements. The same draws are repeated with each kind of
@@ -54,8 +55,13 @@ lone_out = {
     "train": round(float(accuracy_score(y_train, lone.predict(x_train))), 4),
     "test": score(lone_pred),
     "votes": votes(lone_pred),
-    "seeds": [score(DecisionTreeClassifier(random_state=s).fit(x_train, y_train).predict(x_test)) for s in range(15)],
+    "seeds": [],
 }
+for s in range(15):
+    replanted = DecisionTreeClassifier(random_state=s).fit(x_train, y_train)
+    pred = replanted.predict(x_test)
+    used = {int(f) for f in replanted.tree_.feature if f >= 0}
+    lone_out["seeds"].append({"test": score(pred), "depth": int(replanted.get_depth()), "leaves": int(replanted.get_n_leaves()), "used": len(used), "votes": votes(pred)})
 
 juries = {}
 for name, bag, pick in (("both", True, True), ("rows", True, False), ("measures", False, True), ("none", False, False)):
@@ -124,7 +130,7 @@ out = {
 target = Path(__file__).resolve().parent.parent / "src" / "data" / "forest.json"
 target.write_text(json.dumps(out, separators=(",", ":")) + "\n")
 print(f"wrote {target}")
-print(f"lone tree: depth {lone_out['depth']}, train {lone_out['train']}, test {lone_out['test']}, seeds {min(lone_out['seeds'])}-{max(lone_out['seeds'])}")
+print(f"lone tree: depth {lone_out['depth']}, train {lone_out['train']}, test {lone_out['test']}, seeds {[t['test'] for t in lone_out['seeds']]}")
 for name, jury in juries.items():
     print(f"jury {name}: test {jury['test']}, agreement {jury['agreement']}, first tree {jury['trees'][0]['test']}")
 print(f"forest: test {out['forest']['test']}, oob {out['forest']['oob']}, curve {curve}, seeds {min(seeds)}-{max(seeds)}")
