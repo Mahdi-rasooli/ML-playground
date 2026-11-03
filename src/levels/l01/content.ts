@@ -1,0 +1,61 @@
+export const COPY = {
+  title: "The Spring Board",
+  lesson: "Lesson 01 · Simple Linear Regression",
+  intro: {
+    heading: "Can an engine's size predict its pollution?",
+    body: [
+      "Every peg on this board is a real car sold in Canada in 2014. Across is its engine size in litres. Up is how much CO₂ it puffs out per kilometre.",
+      "Your job: lay a straight rod through the pegs so that, for any engine size, the rod's height is a good guess of the CO₂. That rod is a machine learning model.",
+      "Each peg is tied to the rod by a spring. A spring stretched twice as far stores four times the energy. The total energy in all the springs is the score you are trying to make small.",
+    ],
+    start: "Start building",
+  },
+  try: {
+    heading: "Set the rod by hand",
+    body: "Drag either end of the rod up or down, or grab the middle to move it all. Watch the energy gauge: the needle drops as the springs relax. Get it into the green zone.",
+    keys: "Keyboard: arrow keys move and tilt the rod (Shift for big steps).",
+    squares: "Show the squares",
+    squaresNote: "Each square's area is how much energy one spring stores. The total area is the score.",
+    lock: "Lock in my line",
+  },
+  predict: {
+    heading: "Predict before you look",
+    body: "Next, the sliders get released and the springs will pull the rod wherever they want. When the rod stops, will it be steeper or flatter than yours?",
+    steeper: "Steeper",
+    flatter: "Flatter",
+  },
+  settle: {
+    heading: "Let the springs decide",
+    release: "Release the sliders",
+    watching: "Watch the ball on the 3D landscape: it is your rod. Every spot on the landscape is a possible rod, and its height is how wrong that rod is.",
+    right: "You called it.",
+    wrong: "Not this time, and that's useful: your eye was fooled.",
+    next: "Test both lines",
+  },
+  test: {
+    heading: "Six cars nobody has seen",
+    body: "These blue pegs are six more cars. Neither you nor the springs saw them while fitting. A model is only worth something if it predicts cars it has never seen.",
+    yours: "Your line (blue chalk)",
+    machine: "The springs' rod",
+    miss: "average miss",
+    next: "Try to break it",
+  },
+  break: {
+    heading: "Boss round: break the machine",
+    body: "Drag one car's peg up or down. The springs stay free, so the rod follows. Can a single car change the slope by 15 g/km per litre or more?",
+    reset: "Put the car back",
+    won: "One car did it. The score squares every miss, so a car far from the line counts enormously, and a single strange car (a typo, a race car) can drag the whole line. Real data needs checking for outliers.",
+    finish: "Finish level",
+  },
+  done: {
+    heading: "Level complete",
+    lines: [
+      "A straight-line model is just two numbers: a slope and an intercept.",
+      "“Best” means the smallest total squared miss — exactly the energy the springs store, which is why they found it on their own.",
+      "Squaring makes big misses count enormously: fine for ordinary data, dangerous with outliers. And the real test is always data the model never saw.",
+    ],
+    map: "Back to the map",
+    replay: "Play again",
+  },
+  readoutEnergy: "energy",
+};
