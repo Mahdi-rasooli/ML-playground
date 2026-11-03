@@ -22,7 +22,7 @@ export const WORLDS: World[] = [
       { id: "01", title: "Simple Linear Regression", machine: "The Spring Board", teaser: "Hang a rod on springs from 18 real cars and beat the springs at finding the best line.", playable: true },
       { id: "02", title: "Multiple Linear Regression", machine: "The Spring Plate", teaser: "Turn the board into 3D, tilt a plate over a field of pegs, then hunt the cars it can't explain.", playable: true },
       { id: "03", title: "Polynomial Regression", machine: "The Flexible Strip", teaser: "Turn the dial until the strip touches every car, then bet on which bend predicts new cars best.", playable: true },
-      { id: "04", title: "Non-Linear Regression", machine: "Template Cams", teaser: "Pick the right shape cartridge for China's GDP before you tune it.", playable: false },
+      { id: "04", title: "Non-Linear Regression", machine: "Template Cams", teaser: "Choose a shape cartridge for 55 years of China's GDP, then use a time machine to test its forecast.", playable: true },
     ],
   },
   {

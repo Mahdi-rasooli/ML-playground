@@ -18,6 +18,7 @@ export interface PegboardSpec {
   gauge: string;
   gaugeAt?: number;
   hot: number;
+  peg?: number;
 }
 
 export interface Pt {
@@ -64,6 +65,7 @@ export function makePegboard(spec: PegboardSpec) {
   const clampY = (value: number) => Math.min(ay.max - margin, Math.max(ay.min + margin, value));
   const formatX = ax.format ?? String;
   const formatY = ay.format ?? String;
+  const PEG = spec.peg ?? 1;
 
   const BOARD: Plan = { x: -40, y: -10, w: SPAN_X + 66, d: 8, r: 2 };
   const BOARD_TOP = Z(ay.max) + 10;
@@ -194,21 +196,22 @@ export function makePegboard(spec: PegboardSpec) {
 
   function pegSvg(point: Pt, style: PegStyle) {
     const F = G.frameAlong([X(point.x), FACE_Y, Z(point.y)], [0, 1, 0]);
-    if (style === "ghost") return L(G.circleOf(F, 0, 3.2, P, 24), { tone: "lo", dotted: true });
+    const r = PEG;
+    if (style === "ghost") return L(G.circleOf(F, 0, 3.2 * r, P, 24), { tone: "lo", dotted: true });
     const tone = style === "test" || style === "mystery" ? "mid" : "hi";
     const out = [
-      S(G.ringBand(0, 1.2, 0, 4.2, F, P, { steps: 28 }), { tone: "lo" }),
-      S(G.disc(1.2, PEG_TIP, 1.7, F, P, { steps: 24 }), { tone, crease: "none" }),
-      S(G.disc(PEG_TIP, PEG_TIP + 1.4, 2.8, F, P, { steps: 28 }), { tone, lit: style === "held" }),
+      S(G.ringBand(0, 1.2, 0, 4.2 * r, F, P, { steps: 28 }), { tone: "lo" }),
+      S(G.disc(1.2, PEG_TIP, 1.7 * r, F, P, { steps: 24 }), { tone, crease: "none" }),
+      S(G.disc(PEG_TIP, PEG_TIP + 1.4, 2.8 * r, F, P, { steps: 28 }), { tone, lit: style === "held" }),
     ];
-    if (style === "test") out.push(L(G.circleOf(F, PEG_TIP + 1.4, 1.4, P, 16) + G.circleOf(F, 0, 5.6, P, 32), { tone: "blue" }));
-    if (style === "mystery") out.push(L(G.circleOf(F, PEG_TIP + 1.4, 1.4, P, 16) + G.circleOf(F, 0, 5.6, P, 32), { tone: "red" }));
+    if (style === "test") out.push(L(G.circleOf(F, PEG_TIP + 1.4, 1.4 * r, P, 16) + G.circleOf(F, 0, 5.6 * r, P, 32), { tone: "blue" }));
+    if (style === "mystery") out.push(L(G.circleOf(F, PEG_TIP + 1.4, 1.4 * r, P, 16) + G.circleOf(F, 0, 5.6 * r, P, 32), { tone: "red" }));
     return out.join("");
   }
 
   function springSvg(x: number, from: number, to: number, stretch: number) {
     const turns = 9;
-    const radius = 1.9;
+    const radius = 1.9 * PEG;
     const lead = Math.min(3, Math.abs(to - from) / 4);
     const dir = Math.sign(to - from) || 1;
     const a = from + lead * dir;
@@ -320,17 +323,17 @@ export function makePegboard(spec: PegboardSpec) {
     return [springs.map((s) => s.back).join(""), springs.map((s) => s.front).join(""), rod3, sleeves, sliderSvg(POSTS[0], zl, held.left), sliderSvg(POSTS[1], zr, held.right)].join("");
   }
 
-  function stripSvg(shape: (x: number) => number, points: Pt[]) {
+  function stripSvg(shape: (x: number) => number, points: Pt[], until = ax.max) {
     const reach = (ay.max - ay.min) * 1.2;
     const samples: Flat[] = [];
     const count = 180;
     for (let i = 0; i <= count; i += 1) {
-      const x = ax.min + ((ax.max - ax.min) * i) / count;
+      const x = ax.min + ((until - ax.min) * i) / count;
       samples.push(at([X(x), PLANE_Y, Z(Math.min(ay.max + reach, Math.max(ay.min - reach, shape(x))))]));
     }
     const d = k.pathOf(samples);
     const springs = points.map((point) => springTo(point, shape(point.x)));
-    const ends = [ax.min, ax.max].map((x) => {
+    const ends = (until < ax.max ? [ax.min] : [ax.min, ax.max]).map((x) => {
       const z = Z(clampY(shape(x)));
       const plan = { x: X(x) - 6.5, y: PLANE_Y - 6.5, w: 13, d: 13, r: 1.6 };
       return S(k.slabOf(plan, z - 6, 12, P, 3, 0.6), { tone: "mid", inner: L(k.sideSeam(plan, z, P, 3), { tone: "faint" }) });

@@ -47,6 +47,15 @@ the strip passes through every peg. The player predicts whether that perfect
 strip will do better on new cars, bets on a degree, and then fifteen test cars
 arrive: the test miss climbs from 29 g/km at degree 1 to 699 at degree 8.
 
+## Level 04: Template Cams
+
+Fifty-five years of China's GDP on the pegboard. The player loads shape
+cartridges (a straight line, an exponential and the lesson's S-curve), tunes
+each one's two knobs, and presses Search to watch a Levenberg–Marquardt
+search finish the job, including from a bad start where it gets lost. Then a
+time machine covers 2005–2014: every shape, fitted on the years before, badly
+misses the boom, and the best one predicts about half of 2014's GDP.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**

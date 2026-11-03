@@ -896,3 +896,65 @@ p {
   border-radius: 50%;
   background: var(--accent);
 }
+
+/* Level 04 */
+.cartridges {
+  display: grid;
+  gap: 6px;
+  margin-block: 8px 12px;
+}
+.cartridge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--anatomy-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.cartridge:hover {
+  background: var(--hover);
+}
+.cartridge[aria-checked="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.cartridge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cartridge-name {
+  color: var(--anatomy-strong);
+  font-weight: 650;
+}
+.cartridge-blurb {
+  font-size: 13px;
+}
+.scoreboard {
+  margin-block: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.scoreboard ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.scoreboard li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.scoreboard li[data-best] {
+  color: var(--good);
+}
+.key-swatch[data-k="dim"] {
+  background: var(--anatomy-lo);
+}
