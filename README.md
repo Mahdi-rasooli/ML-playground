@@ -101,6 +101,22 @@ wrong, while the S-curve doesn't move. A last round compares the two rulers:
 squared error can never charge more than 1, log loss charges 4.6 for a
 confident 1% miss.
 
+## Level 09: The Jury of Trees
+
+Random forests on the course's 569 breast biopsies (30 measurements each).
+A grove of isometric trees, each as tall as it is deep, whose crowns light red
+or blue with their vote on the patient in the witness box. The lone tree scores
+100% on its training patients and 91.2% on 114 new ones; replanting it with
+new seeds flips its verdicts on borderline patients. The player then plants
+the lesson's hand-built jury one tree at a time (each tree gets its own bag of
+patients and 5 random measurements): the average tree is worse than the lone
+tree, the 50-tree jury scores 93.9%. Before planting 50 copies with all
+randomness switched off, the player predicts the result: they are identical,
+so the jury is just the lone tree again. Then scikit-learn's 100-tree forest
+(95.6%, out-of-bag 95.4%, steadier across seeds), and a last challenge: choose
+how many trees must vote malignant to flag a biopsy, missing no cancer with as
+few false alarms as possible (33 of 100: 7 false alarms).
+
 ## Level 11: The Road Builder
 
 Support vector machines in three rounds. On an isometric table, the player

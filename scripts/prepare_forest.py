@@ -119,6 +119,7 @@ out = {
     "juries": juries,
     "forest": {
         "votes": tree_votes,
+        "shapes": [[int(t.get_depth()), int(t.get_n_leaves())] for t in forest.estimators_],
         "test": score(forest_pred),
         "oob": round(float(forest.oob_score_), 4),
         "sizes": sizes,

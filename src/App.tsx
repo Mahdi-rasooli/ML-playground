@@ -14,6 +14,7 @@ const LEVELS = {
   "06": lazy(() => import("./levels/l06/Level06").then((module) => ({ default: module.Level06 }))),
   "07": lazy(() => import("./levels/l07/Level07").then((module) => ({ default: module.Level07 }))),
   "08": lazy(() => import("./levels/l08/Level08").then((module) => ({ default: module.Level08 }))),
+  "09": lazy(() => import("./levels/l09/Level09").then((module) => ({ default: module.Level09 }))),
   "11": lazy(() => import("./levels/l11/Level11").then((module) => ({ default: module.Level11 }))),
 };
 

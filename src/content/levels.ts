@@ -42,7 +42,7 @@ export const WORLDS: World[] = [
     name: "Ensemble Forest",
     question: "Many models together",
     levels: [
-      { id: "09", title: "Random Forest", machine: "The Jury of Trees", teaser: "Plant trees one by one and watch the jury beat any single tree.", playable: false },
+      { id: "09", title: "Random Forest", machine: "The Jury of Trees", teaser: "Plant a jury of deliberately different trees, then find out why fifty copies of one good tree are no better than one.", playable: true },
       { id: "10", title: "XGBoost", machine: "The Sculptor's Relay", teaser: "Each small tree chisels away the error the last one left.", playable: false },
     ],
   },

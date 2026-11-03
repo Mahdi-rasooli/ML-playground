@@ -12,6 +12,9 @@ interface Props {
   yTicks: number[];
   xTicks: number[];
   formatY?: (value: number) => string;
+  formatX?: (value: number) => string;
+  /** Draw a dot on every point, for short series. */
+  dots?: boolean;
   xLabel: string;
   marks?: { x: number; tone: "accent" | "blue" | "muted"; label?: string }[];
   rule?: { y: number; label: string };
@@ -22,7 +25,7 @@ const W = 320;
 const H = 200;
 const PAD = { left: 36, right: 12, top: 14, bottom: 30 };
 
-export function LineChart({ xs, series, yMin, yMax, yTicks, xTicks, formatY = String, xLabel, marks = [], rule, label }: Props) {
+export function LineChart({ xs, series, yMin, yMax, yTicks, xTicks, formatY = String, formatX = String, dots = false, xLabel, marks = [], rule, label }: Props) {
   const x = (value: number) => PAD.left + ((value - xs[0]) / (xs[xs.length - 1] - xs[0])) * (W - PAD.left - PAD.right);
   const y = (value: number) => PAD.top + (1 - (Math.min(yMax, Math.max(yMin, value)) - yMin) / (yMax - yMin)) * (H - PAD.top - PAD.bottom);
   return (
@@ -38,7 +41,7 @@ export function LineChart({ xs, series, yMin, yMax, yTicks, xTicks, formatY = St
         ))}
         {xTicks.map((value) => (
           <text key={value} className="chart-tick" x={x(value)} y={H - PAD.bottom + 14} textAnchor="middle">
-            {value}
+            {formatX(value)}
           </text>
         ))}
         <text className="chart-tick" x={(W + PAD.left) / 2} y={H - 3} textAnchor="middle">
@@ -63,7 +66,10 @@ export function LineChart({ xs, series, yMin, yMax, yTicks, xTicks, formatY = St
           </g>
         ))}
         {series.map((one) => (
-          <path key={one.name} className="chart-series" data-tone={one.tone} d={one.values.map((value, at) => `${at ? "L" : "M"}${x(xs[at]).toFixed(1)} ${y(value).toFixed(1)}`).join("")} />
+          <g key={one.name}>
+            <path className="chart-series" data-tone={one.tone} d={one.values.map((value, at) => `${at ? "L" : "M"}${x(xs[at]).toFixed(1)} ${y(value).toFixed(1)}`).join("")} />
+            {dots && one.values.map((value, at) => <circle key={at} className="chart-dot" data-tone={one.tone} cx={x(xs[at])} cy={y(value)} r={2.6} />)}
+          </g>
         ))}
       </svg>
       <figcaption className="chart-keys">
