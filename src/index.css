@@ -773,3 +773,126 @@ p {
     min-height: 0;
   }
 }
+
+/* Level 03 */
+.strip-outer {
+  fill: none;
+  stroke: var(--anatomy-lit);
+  stroke-width: 4.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.strip-inner {
+  fill: none;
+  stroke: var(--anatomy-card);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dial-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 10px;
+}
+.dial-controls > .btn {
+  min-width: 40px;
+  padding: 4px;
+}
+.dial-steps {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  flex: 1;
+}
+.bet-steps {
+  margin-block: 8px 14px;
+}
+.dial-step {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--anatomy-text);
+  font: 600 14px/1 var(--anatomy-mono);
+  cursor: pointer;
+}
+.dial-step[data-visited] {
+  color: var(--anatomy-strong);
+}
+.dial-step[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.dial-step:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.error-chart {
+  margin: 4px 0 12px;
+}
+.error-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.chart-tick {
+  fill: var(--anatomy-muted);
+  font: 10px var(--anatomy-mono);
+}
+.chart-tick[data-on] {
+  fill: var(--anatomy-strong);
+  font-weight: 700;
+}
+.chart-now {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.chart-bet {
+  fill: var(--accent);
+}
+.chart-train {
+  fill: none;
+  stroke: var(--anatomy-hi);
+  stroke-width: 2;
+}
+.chart-train-dot {
+  fill: var(--anatomy-hi);
+}
+.chart-test {
+  fill: none;
+  stroke: var(--anatomy-blue);
+  stroke-width: 2;
+}
+.chart-test-dot {
+  fill: var(--anatomy-blue);
+}
+.chart-off {
+  fill: var(--anatomy-blue);
+  font: 600 9.5px var(--anatomy-mono);
+}
+.chart-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12.5px;
+  color: var(--anatomy-muted);
+}
+.chart-keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.key-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}

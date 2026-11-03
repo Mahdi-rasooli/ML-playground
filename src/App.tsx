@@ -5,8 +5,11 @@ import { Stars } from "./components/Stars";
 import { MapPage } from "./pages/MapPage";
 import { totalStars, useProgress } from "./store/progress";
 
-const Level01 = lazy(() => import("./levels/l01/Level01").then((module) => ({ default: module.Level01 })));
-const Level02 = lazy(() => import("./levels/l02/Level02").then((module) => ({ default: module.Level02 })));
+const LEVELS = {
+  "01": lazy(() => import("./levels/l01/Level01").then((module) => ({ default: module.Level01 }))),
+  "02": lazy(() => import("./levels/l02/Level02").then((module) => ({ default: module.Level02 }))),
+  "03": lazy(() => import("./levels/l03/Level03").then((module) => ({ default: module.Level03 }))),
+};
 
 function Shell({ children }: { children: React.ReactNode }) {
   const theme = useProgress((state) => state.theme);
@@ -56,22 +59,17 @@ export default function App() {
       <Shell>
         <Routes>
           <Route path="/" element={<MapPage />} />
-          <Route
-            path="/level/01"
-            element={
-              <Suspense fallback={<p className="muted">Building the machine…</p>}>
-                <Level01 />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/level/02"
-            element={
-              <Suspense fallback={<p className="muted">Building the machine…</p>}>
-                <Level02 />
-              </Suspense>
-            }
-          />
+          {Object.entries(LEVELS).map(([id, Level]) => (
+            <Route
+              key={id}
+              path={`/level/${id}`}
+              element={
+                <Suspense fallback={<p className="muted">Building the machine…</p>}>
+                  <Level />
+                </Suspense>
+              }
+            />
+          ))}
           <Route path="*" element={<MapPage />} />
         </Routes>
       </Shell>

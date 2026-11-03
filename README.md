@@ -39,6 +39,14 @@ fuel use was doing the work), tests the plate on new cars, and finishes with a
 detective round: finding the ethanol and diesel cars a plate of these two
 features can't explain.
 
+## Level 03: The Flexible Strip
+
+The pegboard again, with nine cars and a strip whose bend is set by a degree
+dial. Turning the dial up always lowers the training miss, until at degree 8
+the strip passes through every peg. The player predicts whether that perfect
+strip will do better on new cars, bets on a degree, and then fifteen test cars
+arrive: the test miss climbs from 29 g/km at degree 1 to 699 at degree 8.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**
