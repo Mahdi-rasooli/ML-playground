@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import * as B from "./board";
-import type { Car, Line, Rod } from "./model";
+import { ROD_LEFT, ROD_RIGHT, type Car, type Line, type Rod } from "./model";
 
 export type Grab = "rod" | "peg" | "none";
 
@@ -77,7 +77,7 @@ export function SpringBoard({ cars, rod, grab, energy, squares, chalk, tests = [
       return best < 0 ? null : { part: "peg", index: best, startY: y, startRod: rod, startCo2: cars[best].co2 };
     }
     if (grab !== "rod") return null;
-    const along = (B.screenToRodX(x) - B.ROD_SPAN[0]) / (B.ROD_SPAN[1] - B.ROD_SPAN[0]);
+    const along = (B.screenToEngine(x) - ROD_LEFT) / (ROD_RIGHT - ROD_LEFT);
     const part = along < 0.3 ? "left" : along > 0.7 ? "right" : "both";
     return { part, index: -1, startY: y, startRod: rod, startCo2: 0 };
   };
@@ -106,7 +106,7 @@ export function SpringBoard({ cars, rod, grab, energy, squares, chalk, tests = [
       setHover(grab !== "none" && pick(x, y) !== null);
       return;
     }
-    const grams = B.screenDzToGrams(y - current.startY);
+    const grams = B.screenDyToGrams(y - current.startY);
     if (current.part === "peg") {
       onPeg?.(current.index, Math.round(Math.min(410, Math.max(90, current.startCo2 + grams))));
       return;

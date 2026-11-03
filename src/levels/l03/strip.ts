@@ -1,7 +1,7 @@
 import * as k from "../../iso/iso-kit";
-import type { Flat, Point3 } from "../../iso/iso-kit";
-import { P, PLANE_Y, X, Z, clampCo2, springSvg } from "../l01/board";
-import { CO2_MAX, CO2_MIN, ROD_LEFT, ROD_RIGHT, type Car } from "../l01/model";
+import type { Point3 } from "../../iso/iso-kit";
+import { FUEL_BOARD, P, X } from "../l01/board";
+import type { Car } from "../l01/model";
 import { MAX_DEGREE } from "./model";
 
 const at = (point: Point3) => k.iso(point, P);
@@ -43,42 +43,10 @@ export function dialPointerSvg(degree: number) {
   return [L(k.lineOnTop(grip, tip, top, P), { tone: "lit", free: true }), k.dotsSvg([at([tip[0], tip[1], top])], { size: 1.2, tone: "hi" })].join("");
 }
 
-const LOW = CO2_MIN + 6;
-const HIGH = CO2_MAX - 6;
-
 export function stripSvg(shape: (engine: number) => number, cars: Car[]) {
-  const samples: Flat[] = [];
-  const count = 180;
-  for (let i = 0; i <= count; i += 1) {
-    const engine = ROD_LEFT + ((ROD_RIGHT - ROD_LEFT) * i) / count;
-    const co2 = Math.min(CO2_MAX + 200, Math.max(CO2_MIN - 200, shape(engine)));
-    samples.push(at([X(engine), PLANE_Y, Z(co2)]));
-  }
-  const d = k.pathOf(samples);
-  const springs = cars.map((car) => {
-    const top = Z(clampCo2(shape(car.engine)));
-    const peg = Z(car.co2);
-    return springSvg(X(car.engine), peg + (top > peg ? 2.8 : -2.8), top, top - peg);
-  });
-  const ends = [ROD_LEFT, ROD_RIGHT].map((engine) => {
-    const z = Z(Math.min(HIGH, Math.max(LOW, shape(engine))));
-    const plan = { x: X(engine) - 6.5, y: PLANE_Y - 6.5, w: 13, d: 13, r: 1.6 };
-    return S(k.slabOf(plan, z - 6, 12, P, 3, 0.6), { tone: "mid", inner: L(k.sideSeam(plan, z, P, 3), { tone: "faint" }) });
-  });
-  return {
-    springs: springs.map((s) => s.back).join("") + springs.map((s) => s.front).join(""),
-    strip: `<path class="strip-outer" d="${d}"/><path class="strip-inner" d="${d}"/>`,
-    ends: ends.join(""),
-  };
+  return FUEL_BOARD.stripSvg(shape, cars.map((car) => ({ x: car.engine, y: car.co2 })));
 }
 
-
 export function testBarsSvg(shape: (engine: number) => number, tests: Car[]) {
-  return tests
-    .map((car) => {
-      const x = X(car.engine);
-      const top = Z(Math.min(CO2_MAX + 200, Math.max(CO2_MIN - 200, shape(car.engine))));
-      return L(k.segment([x, PLANE_Y, Z(car.co2)], [x, PLANE_Y, top], P), { tone: "blue", dashed: true });
-    })
-    .join("");
+  return FUEL_BOARD.barsSvg(shape, tests.map((car) => ({ x: car.engine, y: car.co2 })));
 }
