@@ -1,0 +1,278 @@
+{
+  "source": "Fuel consumption ratings 2014, Government of Canada open data",
+  "rows": 1067,
+  "cars": [
+    {
+      "name": "Chevrolet Cruze Eco",
+      "engine": 1.4,
+      "fuel": 7.1,
+      "fuelType": "petrol",
+      "co2": 163,
+      "role": "train"
+    },
+    {
+      "name": "Mini Cooper Clubman",
+      "engine": 1.6,
+      "fuel": 7.8,
+      "fuelType": "premium petrol",
+      "co2": 179,
+      "role": "test"
+    },
+    {
+      "name": "Mini John Cooper Works Roadster",
+      "engine": 1.6,
+      "fuel": 8.0,
+      "fuelType": "premium petrol",
+      "co2": 184,
+      "role": "train"
+    },
+    {
+      "name": "Toyota Corolla",
+      "engine": 1.8,
+      "fuel": 7.7,
+      "fuelType": "petrol",
+      "co2": 177,
+      "role": "train"
+    },
+    {
+      "name": "Volkswagen Passat",
+      "engine": 1.8,
+      "fuel": 8.6,
+      "fuelType": "petrol",
+      "co2": 198,
+      "role": "mystery"
+    },
+    {
+      "name": "Mitsubishi Rvr",
+      "engine": 2.0,
+      "fuel": 8.7,
+      "fuelType": "petrol",
+      "co2": 200,
+      "role": "train"
+    },
+    {
+      "name": "Ford Focus Ffv",
+      "engine": 2.0,
+      "fuel": 8.0,
+      "fuelType": "petrol",
+      "co2": 184,
+      "role": "test"
+    },
+    {
+      "name": "Volkswagen Beetle Convertible",
+      "engine": 2.0,
+      "fuel": 9.3,
+      "fuelType": "premium petrol",
+      "co2": 214,
+      "role": "train"
+    },
+    {
+      "name": "Chevrolet Impala Eco",
+      "engine": 2.4,
+      "fuel": 8.7,
+      "fuelType": "petrol",
+      "co2": 200,
+      "role": "train"
+    },
+    {
+      "name": "Chevrolet Orlando",
+      "engine": 2.4,
+      "fuel": 10.6,
+      "fuelType": "petrol",
+      "co2": 244,
+      "role": "train"
+    },
+    {
+      "name": "Honda Cr-V Awd",
+      "engine": 2.4,
+      "fuel": 9.4,
+      "fuelType": "petrol",
+      "co2": 216,
+      "role": "test"
+    },
+    {
+      "name": "Mazda Mazda3 4-Door",
+      "engine": 2.5,
+      "fuel": 7.4,
+      "fuelType": "petrol",
+      "co2": 170,
+      "role": "train"
+    },
+    {
+      "name": "Toyota Venza",
+      "engine": 2.7,
+      "fuel": 10.0,
+      "fuelType": "petrol",
+      "co2": 230,
+      "role": "train"
+    },
+    {
+      "name": "Volvo Xc70 Awd",
+      "engine": 3.0,
+      "fuel": 11.8,
+      "fuelType": "petrol",
+      "co2": 271,
+      "role": "mystery"
+    },
+    {
+      "name": "Bmw X1 Xdrive35I",
+      "engine": 3.0,
+      "fuel": 11.3,
+      "fuelType": "premium petrol",
+      "co2": 260,
+      "role": "train"
+    },
+    {
+      "name": "Porsche Cayman S",
+      "engine": 3.4,
+      "fuel": 9.8,
+      "fuelType": "premium petrol",
+      "co2": 225,
+      "role": "test"
+    },
+    {
+      "name": "Nissan Pathfinder",
+      "engine": 3.5,
+      "fuel": 10.6,
+      "fuelType": "petrol",
+      "co2": 244,
+      "role": "train"
+    },
+    {
+      "name": "Mercedes-Benz E 350 Coupe",
+      "engine": 3.5,
+      "fuel": 10.2,
+      "fuelType": "premium petrol",
+      "co2": 235,
+      "role": "train"
+    },
+    {
+      "name": "Dodge Journey Awd",
+      "engine": 3.6,
+      "fuel": 12.4,
+      "fuelType": "petrol",
+      "co2": 285,
+      "role": "train"
+    },
+    {
+      "name": "Infiniti Q60 Coupe",
+      "engine": 3.7,
+      "fuel": 11.1,
+      "fuelType": "premium petrol",
+      "co2": 255,
+      "role": "test"
+    },
+    {
+      "name": "Mazda Cx-9",
+      "engine": 3.7,
+      "fuel": 12.3,
+      "fuelType": "petrol",
+      "co2": 283,
+      "role": "train"
+    },
+    {
+      "name": "Bentley Continental Gt Convertible",
+      "engine": 4.0,
+      "fuel": 13.9,
+      "fuelType": "premium petrol",
+      "co2": 320,
+      "role": "train"
+    },
+    {
+      "name": "Bmw M6",
+      "engine": 4.4,
+      "fuel": 13.8,
+      "fuelType": "premium petrol",
+      "co2": 317,
+      "role": "mystery"
+    },
+    {
+      "name": "Mercedes-Benz Cls 550 4Matic",
+      "engine": 4.7,
+      "fuel": 11.5,
+      "fuelType": "premium petrol",
+      "co2": 264,
+      "role": "train"
+    },
+    {
+      "name": "Jaguar Xjr Lwb",
+      "engine": 5.0,
+      "fuel": 13.3,
+      "fuelType": "premium petrol",
+      "co2": 306,
+      "role": "test"
+    },
+    {
+      "name": "Chevrolet Express 1500 Cargo Conv Awd",
+      "engine": 5.3,
+      "fuel": 16.5,
+      "fuelType": "petrol",
+      "co2": 380,
+      "role": "train"
+    },
+    {
+      "name": "Mercedes-Benz S 63 Amg 4Matic",
+      "engine": 5.5,
+      "fuel": 13.2,
+      "fuelType": "premium petrol",
+      "co2": 304,
+      "role": "train"
+    },
+    {
+      "name": "Gmc Yukon Denali Xl Awd",
+      "engine": 6.2,
+      "fuel": 16.4,
+      "fuelType": "premium petrol",
+      "co2": 377,
+      "role": "train"
+    },
+    {
+      "name": "Mercedes-Benz Sls Amg Gt Coupe",
+      "engine": 6.2,
+      "fuel": 15.7,
+      "fuelType": "premium petrol",
+      "co2": 361,
+      "role": "test"
+    },
+    {
+      "name": "Gmc Terrain Awd",
+      "engine": 3.6,
+      "fuel": 17.0,
+      "fuelType": "ethanol (E85)",
+      "co2": 272,
+      "role": "mystery"
+    },
+    {
+      "name": "Land Rover Range Rover Sport V8 5.0 Sc Ffv",
+      "engine": 5.0,
+      "fuel": 20.7,
+      "fuelType": "ethanol (E85)",
+      "co2": 331,
+      "role": "mystery"
+    },
+    {
+      "name": "Chevrolet Express 3500 Passenger",
+      "engine": 6.0,
+      "fuel": 25.8,
+      "fuelType": "ethanol (E85)",
+      "co2": 413,
+      "role": "mystery"
+    },
+    {
+      "name": "Bmw 328D Xdrive Touring",
+      "engine": 2.0,
+      "fuel": 6.7,
+      "fuelType": "diesel",
+      "co2": 181,
+      "role": "mystery"
+    },
+    {
+      "name": "Jeep Grand Cherokee 4X4 Diesel",
+      "engine": 3.0,
+      "fuel": 9.9,
+      "fuelType": "diesel",
+      "co2": 267,
+      "role": "mystery"
+    }
+  ]
+}
