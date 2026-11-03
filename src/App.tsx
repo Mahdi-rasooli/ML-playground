@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect } from "react";
 import { HashRouter, Link, Route, Routes } from "react-router-dom";
+import { Settings } from "./components/Settings";
 import { Stars } from "./components/Stars";
 import { MapPage } from "./pages/MapPage";
 import { totalStars, useProgress } from "./store/progress";
@@ -8,12 +9,13 @@ const Level01 = lazy(() => import("./levels/l01/Level01").then((module) => ({ de
 
 function Shell({ children }: { children: React.ReactNode }) {
   const theme = useProgress((state) => state.theme);
-  const setTheme = useProgress((state) => state.setTheme);
+  const text = useProgress((state) => state.text);
   const stars = useProgress((state) => state.stars);
   useEffect(() => {
     document.body.dataset.theme = theme;
+    document.body.dataset.text = text;
     document.documentElement.style.colorScheme = theme;
-  }, [theme]);
+  }, [theme, text]);
   return (
     <>
       <header className="topbar">
@@ -28,9 +30,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <span className="score" title="Stars earned">
             <Stars count={1} of={1} size="sm" /> {totalStars(stars)}
           </span>
-          <button className="btn ghost" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Switch colour theme">
-            {theme === "dark" ? "Light" : "Dark"}
-          </button>
+          <Settings />
         </div>
       </header>
       <main className="page">{children}</main>

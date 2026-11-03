@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { MathBlock, ShowMath } from "../../components/MathBlock";
+import { InCode, MathBlock, ShowMath } from "../../components/MathBlock";
 import { Stars } from "../../components/Stars";
 import { useProgress } from "../../store/progress";
 import { COPY } from "./content";
@@ -13,6 +13,16 @@ const STEPS: Step[] = ["intro", "try", "predict", "settle", "test", "break", "do
 const STEP_NAMES: Record<Step, string> = { intro: "Question", try: "You try", predict: "Predict", settle: "Machine", test: "Test", break: "Break it", done: "Done" };
 
 const GREEN_ZONE = 1.05;
+const LESSON_CODE = `from sklearn import linear_model
+
+train_x = train[["ENGINESIZE"]].to_numpy()
+train_y = train["CO2EMISSIONS"].to_numpy()
+
+reg = linear_model.LinearRegression()
+reg.fit(train_x, train_y)
+
+print("Coefficients: ", reg.coef_)
+print("Intercept:    ", reg.intercept_)`;
 const BOSS_SHIFT = 15;
 
 const fractionOf = (ratio: number) => {
@@ -384,6 +394,12 @@ export function Level01() {
                   {COPY.done.replay}
                 </button>
               </div>
+              <InCode code={LESSON_CODE}>
+                <p className="muted small">
+                  On the lesson's 859 training cars this prints a slope of 39.29 and an intercept of 124.94. On the 208 test cars:
+                  MAE 24.43 g/km, R² 0.76.
+                </p>
+              </InCode>
               <ShowMath>
                 <p>The closed-form answer the springs found:</p>
                 <MathBlock tex="w = \frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2},\qquad b = \bar{y} - w\,\bar{x}" />

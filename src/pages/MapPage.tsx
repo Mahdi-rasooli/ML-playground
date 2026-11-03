@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { DepthPicker } from "../components/Settings";
 import { Stars } from "../components/Stars";
 import { LEVEL_COUNT, WORLDS } from "../content/levels";
 import { totalStars, useProgress } from "../store/progress";
@@ -11,9 +12,14 @@ export function MapPage() {
         <span className="eyebrow">Machine learning, built with your hands</span>
         <h1>Every idea is a machine you can play with.</h1>
         <p>
-          Sixteen levels, one for each lesson of the course. In each one you solve the problem yourself first, then watch the
-          algorithm do it as a real working machine, then test it on data it has never seen.
+          Sixteen levels, one for each lesson of a full machine learning course, for curious people of any age. In each one you
+          solve the problem yourself first, then watch the algorithm do it as a real working machine, then test it on data it
+          has never seen.
         </p>
+        <div className="hero-depth">
+          <span className="eyebrow">How deep do you want to go? You can change this any time.</span>
+          <DepthPicker />
+        </div>
         <div className="hero-stats">
           <Stars count={1} of={1} size="sm" />
           <span>

@@ -111,11 +111,30 @@ it teaches, and the misconception it is designed to break.
 | 15 | **Taste mixing desk**: a genre slider for each genre, set by the movies you rate | Rate five movies and watch your profile build; predict what the desk will recommend before it does | Profile vectors, dot products, content-based filtering | "The machine understands movies" |
 | 16 | **Taste twins**: strangers' rating cards slide in, a match meter compares them to yours | Find your taste twins from ratings alone; the two recommenders' top-10 lists share no movies, as in the course project | Similarity, collaborative filtering, cold start | "Recommendations need to know what a movie is about" |
 
-## Audience and language
+## Audience: every age, three depths
 
-- **Age:** written for about 13–18. The story and the machine carry the
-  idea; the math sits behind a "Show the math" panel on every step.
-- **Language:** English first. Layout uses CSS logical properties
-  (`margin-inline`, `inset-inline`) and all lesson text lives in one content
-  file per level, so a Persian (right-to-left) translation is a content job,
-  not a rewrite.
+The site is for anyone curious, from a ten-year-old to a retired engineer to
+a data scientist checking their intuition. Rather than write for one age, every
+level is written in plain language first and offers three depths, chosen on
+the map and changeable any time in Settings:
+
+| Depth | Who it suits | What changes |
+|---|---|---|
+| **Explore** | Children, and anyone new to the subject | Machines and story only; every math panel is hidden |
+| **Learn** (default) | Most people | Plain language first; "Show the math" is one click away on every step |
+| **Master** | Students and professionals | Math panels open by default, plus "In code" panels with the course's real scikit-learn code and its exact numbers |
+
+The game itself is the same at every depth, so a parent and a child can play
+the same level side by side. Other choices that keep it open to everyone:
+
+- **Plain words, no talking down.** No baby talk, no jargon without the
+  machine that explains it.
+- **Larger text** in Settings, for older eyes and small screens.
+- **Keyboard play** on every machine, and still frames under reduced motion.
+- **No timers, no lives.** Nothing punishes slow or careful players.
+
+## Language
+
+English first. Layout uses CSS logical properties (`margin-inline`,
+`inset-inline`) and all of a level's text lives in one `content.ts`, so a
+Persian (right-to-left) translation is a content job, not a rewrite.
