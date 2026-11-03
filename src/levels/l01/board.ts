@@ -14,8 +14,8 @@ export const X = (engine: number) => (engine - ENGINE_MIN) * PER_LITRE;
 export const Z = (co2: number) => BOARD_Z0 + (co2 - CO2_MIN) * PER_GRAM;
 export const gramsPerUnit = 1 / PER_GRAM;
 
-const FACE_Y = -2;
-const PLANE_Y = 5;
+export const FACE_Y = -2;
+export const PLANE_Y = 5;
 const PEG_TIP = 6.4;
 const BOARD: Plan = { x: X(ENGINE_MIN) - 40, y: -10, w: X(ENGINE_MAX) - X(ENGINE_MIN) + 66, d: 8, r: 2 };
 const BOARD_TOP = Z(CO2_MAX) + 10;
@@ -28,7 +28,7 @@ const SLIDER = 6.5;
 const ROD_R = 2.1;
 const GAUGE: [number, number] = [X(5.1), 44];
 const GAUGE_R = 28;
-const GAUGE_Z = 2;
+export const GAUGE_Z = 2;
 const GAUGE_H = 9;
 const GAUGE_TOP = GAUGE_Z + GAUGE_H;
 const RULER = { x: X(0.8), y: 66, w: X(7) - X(0.8) + 8, d: 9, r: 1 };
@@ -157,7 +157,7 @@ export const FACE_CLIP = k.pathOf(
 export const STATIC_BACK = [base(), labelPlate(), ruler(), board(), posts()].join("");
 export const STATIC_FRONT = gauge();
 
-const clampCo2 = (value: number) => Math.min(CO2_MAX - 6, Math.max(CO2_MIN + 6, value));
+export const clampCo2 = (value: number) => Math.min(CO2_MAX - 6, Math.max(CO2_MIN + 6, value));
 
 export function pegSvg(car: Car, style: "train" | "test" | "ghost" | "held") {
   const F = G.frameAlong([X(car.engine), FACE_Y, Z(car.co2)], [0, 1, 0]);
@@ -174,7 +174,7 @@ export function pegSvg(car: Car, style: "train" | "test" | "ghost" | "held") {
   return out.join("");
 }
 
-function springSvg(x: number, from: number, to: number, stretch: number) {
+export function springSvg(x: number, from: number, to: number, stretch: number) {
   const turns = 9;
   const radius = 1.9;
   const lead = Math.min(3, Math.abs(to - from) / 4);
