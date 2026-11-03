@@ -1,1 +1,80 @@
-# ML-playground
+# ML Playground
+
+Learn machine learning by playing with real machines.
+
+Every level turns one lesson of the
+[Machine_Learning](https://github.com/Mahdi-rasooli/Machine_Learning) course
+into a working machine whose physics *is* the algorithm. You solve the problem
+by hand first, then watch the machine solve it, then test the answer on data
+it has never seen.
+
+## Level 01: The Spring Board
+
+Eighteen real cars from the Canadian fuel consumption dataset hang as pegs on
+a pegboard: engine size across, CO₂ up. A rod is tied to every peg by a
+vertical spring. A spring stores energy ½·k·x², so the total energy in the
+springs is exactly the squared error, and the rod comes to rest on the
+least-squares line.
+
+| Step | What happens |
+|---|---|
+| The question | Meet the data and the question |
+| You try | Drag the rod against a live energy gauge; turn on the squares to see each spring's energy as an area |
+| Predict | Will the springs make the rod steeper or flatter? |
+| The machine | Release the sliders and watch the rod settle, while a ball rolls to the bottom of the 3D cost bowl |
+| Test | Six cars neither of you saw: who predicts them better? |
+| Break it | Drag one car into an outlier and watch it drag the whole line |
+
+Stars: one for finishing, one for getting within 5% of the springs' energy,
+one for breaking the machine with a single car.
+
+The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
+
+## Running it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`. There is no backend:
+progress is saved in the browser.
+
+## How it is built
+
+| Part | Tool |
+|---|---|
+| App | Vite, React, TypeScript |
+| Machines (isometric figures) | The [Anatomy](https://github.com/wheresryan22/anatomy) kit, copied into `src/iso` (MIT) |
+| 3D scenes | three.js with React Three Fiber |
+| Math | KaTeX |
+| Progress | Zustand, saved to localStorage |
+
+```
+src/
+├── iso/              Anatomy kit: camera, solids, lathe parts, styles
+├── levels/l01/       model.ts (data, fit, spring physics), board.ts (the
+│                     machine's geometry), SpringBoard.tsx, CostBowl.tsx,
+│                     Level01.tsx (the game flow), content.ts (all text)
+├── pages/MapPage.tsx The world map
+├── content/levels.ts Worlds and levels
+├── store/            Saved stars and theme
+└── data/             Datasets prepared by scripts/
+```
+
+All of a level's text lives in its `content.ts`, so translating a level is a
+content change.
+
+### Data
+
+`src/data/fuel.json` is built from the course's lesson 01 CSV:
+
+```bash
+python scripts/prepare_fuel.py path/to/Machine_Learning/lessons/01-simple-linear-regression/data/FuelConsumption.csv
+```
+
+### The Anatomy skill
+
+`.claude/skills/anatomy` holds the Anatomy skill, so Claude Code sessions in
+this repository can use it to design new machines. Its examples are not
+copied; see `.claude/skills/anatomy/UPSTREAM.md`.
