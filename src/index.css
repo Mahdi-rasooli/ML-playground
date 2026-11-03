@@ -1333,3 +1333,42 @@ p {
   color: var(--anatomy-muted);
   font-weight: 560;
 }
+
+/* Level 11 */
+.iso {
+  --town-0: #6b9bff;
+  --town-1: #f5b942;
+  --road: #2a2a2a;
+}
+.iso[data-theme="light"] {
+  --town-0: #3e63dd;
+  --town-1: #c98a0b;
+  --road: #d8d8d4;
+}
+.road {
+  fill: var(--road);
+  stroke: none;
+}
+.road-blocked {
+  fill: var(--anatomy-red);
+  fill-opacity: 0.35;
+  stroke: var(--anatomy-red);
+}
+.kerb {
+  fill: none;
+  stroke: var(--anatomy-hi);
+  stroke-width: 1.4px;
+}
+.road-centre {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1px;
+  stroke-dasharray: 6 5;
+}
+.house.town-0 > .iso-top, .house-roof.town-0 > .iso-top { fill: var(--town-0); }
+.house.town-1 > .iso-top, .house-roof.town-1 > .iso-top { fill: var(--town-1); }
+.house-roof.town-0 > .iso-shade { fill: color-mix(in srgb, var(--town-0) 55%, var(--anatomy-card)); }
+.house-roof.town-1 > .iso-shade { fill: color-mix(in srgb, var(--town-1) 55%, var(--anatomy-card)); }
+.house-crossed > .iso-edge { stroke: var(--anatomy-red); }
+.town-dot-0 { background: var(--town-0); }
+.town-dot-1 { background: var(--town-1); }

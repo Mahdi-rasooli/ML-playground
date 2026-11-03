@@ -101,6 +101,18 @@ wrong, while the S-curve doesn't move. A last round compares the two rulers:
 squared error can never charge more than 1, log loss charges 4.6 for a
 confident 1% miss.
 
+## Level 11: The Road Builder
+
+Support vector machines in three rounds. On an isometric table, the player
+turns and slides a road between two made-up towns; it widens until its kerbs
+touch the nearest houses, which glow as support vectors, and the goal is the
+widest road (the hard-margin SVM, 2.80 wide, held by three houses). Then a
+ring of points around another, which no straight road can split: the player
+lifts the table onto a 3D bowl and slides a flat sheet between them, and the
+cut shows up as a circle back on the table, which is the kernel trick.
+Finally, real biopsies: an RBF and a linear SVM tie at 132 of 137, both
+catching all 47 malignant samples, so the simpler one wins.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**

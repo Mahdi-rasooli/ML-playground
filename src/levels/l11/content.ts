@@ -1,0 +1,58 @@
+export const COPY = {
+  title: "The Road Builder",
+  lesson: "Lesson 11 · Support Vector Machines",
+  intro: {
+    heading: "The widest road between two towns",
+    body: [
+      "Many straight lines can split two groups. A support vector machine picks the one with the most room on both sides: the widest empty road between them.",
+      "Two made-up towns sit on this table. Turn and slide the road. It widens until its kerbs touch the nearest houses. Houses that touch a kerb glow: they are the support vectors, the only houses that decide where the road goes.",
+    ],
+    start: "Start building",
+  },
+  road: {
+    heading: "Build the widest road",
+    body: "Turn the road and slide it across. If it runs into a house, it turns red: no road fits there.",
+    turn: "Turn the road",
+    slide: "Slide it across",
+    width: "Road width",
+    blocked: "The road runs through a house.",
+    machine: "Show the machine's road",
+    good: "Within 5% of the widest possible road. That's a star.",
+    next: "A tougher town",
+  },
+  kernel: {
+    heading: "When no straight road fits",
+    body: "Here one town sits in a ring around the other. No straight road can split them, however you turn it.",
+    task: "Lift the table onto a bowl: each point rises by its distance from the centre, squared. Then slide a flat sheet between the two towns.",
+    lift: "Lift onto the bowl",
+    sheet: "Sheet height",
+    errors: "points on the wrong side",
+    done: "A flat sheet splits them perfectly up on the bowl. Look down from above: the cut is a circle on the table. That's the kernel trick: a straight cut in a richer space is a curved boundary back on the table.",
+    next: "Try it on real biopsies",
+  },
+  predict: {
+    heading: "Predict before you look",
+    body: "Real data: 137 breast-tissue biopsies the machine hasn't seen, each graded 1 to 10 on nine cell features by a pathologist. Will a bendy machine (an RBF kernel, which can draw any smooth boundary) beat a straight one?",
+    options: ["The bendy one wins clearly", "They tie", "The straight one wins clearly"],
+    answer: 1,
+  },
+  reveal: {
+    heading: "137 biopsies nobody has seen",
+    right: "You called it.",
+    wrong: "Not quite.",
+    body: "Both machines get 132 of 137 right and catch every one of the 47 malignant samples. All five mistakes are benign samples flagged for another look, the safer way to be wrong in screening.",
+    choose: "When two models tie, choose the simpler one. The straight machine can be explained, and it needed 38 support vectors against the bendy one's 73.",
+    warning: "A teaching dataset, not a diagnostic tool.",
+    finish: "Finish level",
+  },
+  done: {
+    heading: "Level complete",
+    lines: [
+      "A support vector machine draws the boundary with the widest empty margin on both sides.",
+      "Only the points touching the margin, the support vectors, decide where it goes.",
+      "Kernels let a flat cut in a richer space become a curved boundary. But extra flexibility is only worth it if the data needs it.",
+    ],
+    map: "Back to the map",
+    replay: "Play again",
+  },
+};

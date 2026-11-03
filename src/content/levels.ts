@@ -34,7 +34,7 @@ export const WORLDS: World[] = [
       { id: "06", title: "Decision Trees", machine: "The Sorting Machine", teaser: "Patients roll like marbles through question gates into bins. Place the gates so every bin holds one drug.", playable: true },
       { id: "07", title: "Logistic Regression", machine: "The Descent Hill", teaser: "Walk a ball down the log-loss hill in 3D, then decide which customers get an offer before you learn who left.", playable: true },
       { id: "08", title: "Linear vs Logistic", machine: "Twin Machines", teaser: "Add five perfectly easy points and watch one machine get worse while the other doesn't move.", playable: true },
-      { id: "11", title: "Support Vector Machines", machine: "The Road Builder", teaser: "Build the widest road, then lift the table into 3D to split the unsplittable.", playable: false },
+      { id: "11", title: "Support Vector Machines", machine: "The Road Builder", teaser: "Build the widest road between two towns, then lift a table into 3D to split a ring with a flat sheet.", playable: true },
     ],
   },
   {
