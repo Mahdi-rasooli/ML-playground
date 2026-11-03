@@ -1,0 +1,70 @@
+export interface Level {
+  id: string;
+  title: string;
+  machine: string;
+  teaser: string;
+  playable: boolean;
+}
+
+export interface World {
+  id: string;
+  name: string;
+  question: string;
+  levels: Level[];
+}
+
+export const WORLDS: World[] = [
+  {
+    id: "regression",
+    name: "Regression Valley",
+    question: "Predicting a number",
+    levels: [
+      { id: "01", title: "Simple Linear Regression", machine: "The Spring Board", teaser: "Hang a rod on springs from 18 real cars and beat the springs at finding the best line.", playable: true },
+      { id: "02", title: "Multiple Linear Regression", machine: "The Spring Plate", teaser: "Two features at once: tilt a plate in 3D over a field of pegs.", playable: false },
+      { id: "03", title: "Polynomial Regression", machine: "The Flexible Strip", teaser: "Bend a strip through the pegs, then bet on the test round.", playable: false },
+      { id: "04", title: "Non-Linear Regression", machine: "Template Cams", teaser: "Pick the right shape cartridge for China's GDP before you tune it.", playable: false },
+    ],
+  },
+  {
+    id: "classification",
+    name: "Classification Cliffs",
+    question: "Predicting a category",
+    levels: [
+      { id: "05", title: "k-Nearest Neighbours", machine: "The Neighbourhood Board", teaser: "Strings reach out to the k nearest houses, which vote with flags.", playable: false },
+      { id: "06", title: "Decision Trees", machine: "The Sorting Machine", teaser: "Patients roll through question gates into bins. Make the bins pure.", playable: false },
+      { id: "07", title: "Logistic Regression", machine: "The Descent Hill", teaser: "Roll a ball down the log-loss landscape in 3D, then set the threshold.", playable: false },
+      { id: "08", title: "Linear vs Logistic", machine: "Twin Machines", teaser: "One extreme customer breaks one machine and not the other.", playable: false },
+      { id: "11", title: "Support Vector Machines", machine: "The Road Builder", teaser: "Build the widest road, then lift the table into 3D to split the unsplittable.", playable: false },
+    ],
+  },
+  {
+    id: "ensembles",
+    name: "Ensemble Forest",
+    question: "Many models together",
+    levels: [
+      { id: "09", title: "Random Forest", machine: "The Jury of Trees", teaser: "Plant trees one by one and watch the jury beat any single tree.", playable: false },
+      { id: "10", title: "XGBoost", machine: "The Sculptor's Relay", teaser: "Each small tree chisels away the error the last one left.", playable: false },
+    ],
+  },
+  {
+    id: "clustering",
+    name: "Cluster Archipelago",
+    question: "Finding groups with no answers given",
+    levels: [
+      { id: "12", title: "K-Means Clustering", machine: "The Magnet Table", teaser: "Drop magnetic pucks over customers and watch them settle.", playable: false },
+      { id: "13", title: "Hierarchical Clustering", machine: "The Family Tree", teaser: "Merge bubbles into a tree, then cut it with a saw.", playable: false },
+      { id: "14", title: "DBSCAN", machine: "The Crowd Detector", teaser: "Turn the radius dial and catch crowds of any shape.", playable: false },
+    ],
+  },
+  {
+    id: "recommenders",
+    name: "Recommender Station",
+    question: "Predicting what you will like",
+    levels: [
+      { id: "15", title: "Content-Based Filtering", machine: "The Taste Mixing Desk", teaser: "Rate five movies and watch your taste profile build.", playable: false },
+      { id: "16", title: "Collaborative Filtering", machine: "Taste Twins", teaser: "Find strangers whose ratings match yours.", playable: false },
+    ],
+  },
+];
+
+export const LEVEL_COUNT = WORLDS.reduce((sum, world) => sum + world.levels.length, 0);
