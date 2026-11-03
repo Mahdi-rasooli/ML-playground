@@ -161,6 +161,20 @@ lesson's 117 vehicles: sawn into six groups, they line up as a price ladder
 from a $9k Metro to $66k sports cars, though price was never used. The trees
 are built in the browser and match SciPy's merge heights.
 
+## Level 14: The Crowd Detector
+
+DBSCAN with a lens. On the lesson's 500 two-moon points, the player sets the
+radius ε and min_samples; core points light up solid, border points as rings,
+noise as small grey dots, and clicking any point holds a lens of radius ε over
+it with its neighbour count. The goal is both moons with no noise, then a look
+at k-means cutting straight across them. After predicting what happens to
+Newfoundland's thinly spread stations (all noise), the player runs DBSCAN on a
+map of 1,189 Canadian weather stations with real distance over the Earth
+(haversine, ε in km), reads the k-distance plot, tries other radii, and
+switches to HDBSCAN's answer, which handles the dense south and the sparse
+north in one run. DBSCAN runs in the browser and gives exactly scikit-learn's
+labels.
+
 ## Level 11: The Road Builder
 
 Support vector machines in three rounds. On an isometric table, the player

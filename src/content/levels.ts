@@ -53,7 +53,7 @@ export const WORLDS: World[] = [
     levels: [
       { id: "12", title: "K-Means Clustering", machine: "The Magnet Table", teaser: "Drop magnets over a table of iron filings, make k-means get stuck, then find what really split 850 bank customers.", playable: true },
       { id: "13", title: "Hierarchical Clustering", machine: "The Family Tree", teaser: "Merge the closest bubbles into a family tree, then saw it at any height and find there is no one right number of groups.", playable: true },
-      { id: "14", title: "DBSCAN", machine: "The Crowd Detector", teaser: "Turn the radius dial and catch crowds of any shape.", playable: false },
+      { id: "14", title: "DBSCAN", machine: "The Crowd Detector", teaser: "Turn the radius dial to catch two interlocking moons, then find the Canadian weather stations that belong to no crowd at all.", playable: true },
     ],
   },
   {

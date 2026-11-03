@@ -385,7 +385,7 @@ p {
 }
 @media (max-width: 980px) {
   .level-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .board-figure {
@@ -1536,3 +1536,26 @@ p {
 .bubble.c-5, .bubble-dot.c-5 { fill: var(--c-5); stroke: var(--c-5); } .bubble-dot.c-5 { stroke: var(--anatomy-card); } .dendro-link[data-c="5"] { stroke: var(--c-5); } .dendro-leaf[data-c="5"], .plan-dot.c-5 { fill: var(--c-5); background: var(--c-5); }
 .bubble.c-6, .bubble-dot.c-6 { fill: var(--c-6); stroke: var(--c-6); } .bubble-dot.c-6 { stroke: var(--anatomy-card); } .dendro-link[data-c="6"] { stroke: var(--c-6); } .dendro-leaf[data-c="6"], .plan-dot.c-6 { fill: var(--c-6); background: var(--c-6); }
 .bubble.c-7, .bubble-dot.c-7 { fill: var(--c-7); stroke: var(--c-7); } .bubble-dot.c-7 { stroke: var(--anatomy-card); } .dendro-link[data-c="7"] { stroke: var(--c-7); } .dendro-leaf[data-c="7"], .plan-dot.c-7 { fill: var(--c-7); background: var(--c-7); }
+
+/* Level 14 */
+.crowd-noise { fill: var(--anatomy-mid); opacity: 0.7; }
+.crowd-border { fill: none; stroke-width: 1.4px; }
+.crowd-svg[data-probe] { cursor: crosshair; }
+.lens { fill: var(--accent); fill-opacity: 0.06; stroke: var(--accent); stroke-width: 1.4px; stroke-dasharray: 5 4; }
+.lens[data-core] { fill-opacity: 0.14; stroke-dasharray: none; }
+.lens-dot { fill: none; stroke: var(--accent); stroke-width: 1.8px; }
+.lens-label { font-size: 12px; fill: var(--accent); font-weight: 600; paint-order: stroke; stroke: var(--anatomy-card); stroke-width: 3px; }
+.map-label { font-size: 12px; fill: var(--anatomy-hi); font-weight: 600; letter-spacing: 0.06em; paint-order: stroke; stroke: var(--anatomy-card); stroke-width: 3px; }
+.crowd-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.crowd-key[data-k="core"] { background: var(--c-0); }
+.crowd-key[data-k="border"] { border: 1.6px solid var(--c-0); width: 8px; height: 8px; }
+.crowd-key[data-k="noise"] { background: var(--anatomy-mid); width: 6px; height: 6px; }
+.crowd-key[data-k="lens"] { border: 1.4px dashed var(--accent); border-radius: 50%; }
+.crowd-core.c-0 { fill: var(--c-0); } .crowd-border.c-0 { stroke: var(--c-0); }
+.crowd-core.c-1 { fill: var(--c-1); } .crowd-border.c-1 { stroke: var(--c-1); }
+.crowd-core.c-2 { fill: var(--c-2); } .crowd-border.c-2 { stroke: var(--c-2); }
+.crowd-core.c-3 { fill: var(--c-3); } .crowd-border.c-3 { stroke: var(--c-3); }
+.crowd-core.c-4 { fill: var(--c-4); } .crowd-border.c-4 { stroke: var(--c-4); }
+.crowd-core.c-5 { fill: var(--c-5); } .crowd-border.c-5 { stroke: var(--c-5); }
+.crowd-core.c-6 { fill: var(--c-6); } .crowd-border.c-6 { stroke: var(--c-6); }
+.crowd-core.c-7 { fill: var(--c-7); } .crowd-border.c-7 { stroke: var(--c-7); }
