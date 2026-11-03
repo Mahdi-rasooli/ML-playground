@@ -147,6 +147,20 @@ lesson's 850 bank customers: blue and amber clusters overlap on age and
 income, and the player changes the axes until Defaulted pulls them apart, with
 the 150 blanks that were filled with 0 ringed.
 
+## Level 13: The Family Tree
+
+Hierarchical clustering as a family tree that grows while you merge. On an
+isometric table of the lesson's 50 generated points, the player clicks the two
+closest groups (complete linkage: a group's distance is its farthest pair);
+each merge becomes a soft bubble on the table and a joint in the dendrogram
+below, and a miss rings the pair that was really closest. The machine finishes
+the tree, the player predicts how many groups the biggest gap gives (two, not
+four), then drags a saw up and down the tree; at four groups, 48 of 50 points
+sit with their true group. Four linkages grow four different trees. Last, the
+lesson's 117 vehicles: sawn into six groups, they line up as a price ladder
+from a $9k Metro to $66k sports cars, though price was never used. The trees
+are built in the browser and match SciPy's merge heights.
+
 ## Level 11: The Road Builder
 
 Support vector machines in three rounds. On an isometric table, the player

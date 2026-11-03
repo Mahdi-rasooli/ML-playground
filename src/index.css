@@ -1502,3 +1502,37 @@ p {
 .axis-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 8px 10px; }
 .axis-picks label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--anatomy-mid); }
 .axis-picks select { min-height: 40px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--anatomy-strong); font: inherit; }
+
+/* Level 13 */
+.iso {
+  --c-0: #6b9bff; --c-1: #6be0a0; --c-2: #f5b942; --c-3: #e07bff;
+  --c-4: #ff8a65; --c-5: #5fd3e0; --c-6: #c3d96b; --c-7: #ff7aa8;
+}
+.iso[data-theme="light"] {
+  --c-0: #3e63dd; --c-1: #1f8a57; --c-2: #c98a0b; --c-3: #a43cc9;
+  --c-4: #d9541e; --c-5: #0f8a99; --c-6: #6b8a12; --c-7: #c93f72;
+}
+.bubble { stroke-width: 18px; stroke-linejoin: round; stroke-linecap: round; fill-opacity: 0.16; stroke-opacity: 0.16; }
+.bubble[data-mark="picked"] { fill-opacity: 0.32; stroke-opacity: 0.32; }
+.bubble[data-mark="hint"] { fill-opacity: 0.08; stroke-opacity: 0.5; stroke-width: 22px; stroke-dasharray: 2 6; }
+.bubble-dot { stroke: var(--anatomy-card); stroke-width: 0.6px; }
+.bubble-dot.c-x { fill: var(--anatomy-hi); }
+.bubble.c-x { fill: var(--anatomy-hi); stroke: var(--anatomy-hi); }
+.family-svg[data-pickable] { cursor: pointer; }
+.dendrogram { display: block; width: 100%; height: auto; margin-top: 4px; touch-action: none; }
+.dendrogram[data-cuttable] { cursor: ns-resize; }
+.dendrogram:focus { outline: none; }
+.dendrogram:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dendro-link { fill: none; stroke: var(--anatomy-mid); stroke-width: 1.3px; }
+.dendro-leaf { fill: var(--anatomy-mid); }
+.saw line { stroke: var(--accent); stroke-width: 2px; stroke-dasharray: 6 4; }
+.saw path { fill: var(--accent); }
+.chisel-steps.four { grid-template-columns: repeat(4, 1fr); }
+.bubble.c-0, .bubble-dot.c-0 { fill: var(--c-0); stroke: var(--c-0); } .bubble-dot.c-0 { stroke: var(--anatomy-card); } .dendro-link[data-c="0"] { stroke: var(--c-0); } .dendro-leaf[data-c="0"], .plan-dot.c-0 { fill: var(--c-0); background: var(--c-0); }
+.bubble.c-1, .bubble-dot.c-1 { fill: var(--c-1); stroke: var(--c-1); } .bubble-dot.c-1 { stroke: var(--anatomy-card); } .dendro-link[data-c="1"] { stroke: var(--c-1); } .dendro-leaf[data-c="1"], .plan-dot.c-1 { fill: var(--c-1); background: var(--c-1); }
+.bubble.c-2, .bubble-dot.c-2 { fill: var(--c-2); stroke: var(--c-2); } .bubble-dot.c-2 { stroke: var(--anatomy-card); } .dendro-link[data-c="2"] { stroke: var(--c-2); } .dendro-leaf[data-c="2"], .plan-dot.c-2 { fill: var(--c-2); background: var(--c-2); }
+.bubble.c-3, .bubble-dot.c-3 { fill: var(--c-3); stroke: var(--c-3); } .bubble-dot.c-3 { stroke: var(--anatomy-card); } .dendro-link[data-c="3"] { stroke: var(--c-3); } .dendro-leaf[data-c="3"], .plan-dot.c-3 { fill: var(--c-3); background: var(--c-3); }
+.bubble.c-4, .bubble-dot.c-4 { fill: var(--c-4); stroke: var(--c-4); } .bubble-dot.c-4 { stroke: var(--anatomy-card); } .dendro-link[data-c="4"] { stroke: var(--c-4); } .dendro-leaf[data-c="4"], .plan-dot.c-4 { fill: var(--c-4); background: var(--c-4); }
+.bubble.c-5, .bubble-dot.c-5 { fill: var(--c-5); stroke: var(--c-5); } .bubble-dot.c-5 { stroke: var(--anatomy-card); } .dendro-link[data-c="5"] { stroke: var(--c-5); } .dendro-leaf[data-c="5"], .plan-dot.c-5 { fill: var(--c-5); background: var(--c-5); }
+.bubble.c-6, .bubble-dot.c-6 { fill: var(--c-6); stroke: var(--c-6); } .bubble-dot.c-6 { stroke: var(--anatomy-card); } .dendro-link[data-c="6"] { stroke: var(--c-6); } .dendro-leaf[data-c="6"], .plan-dot.c-6 { fill: var(--c-6); background: var(--c-6); }
+.bubble.c-7, .bubble-dot.c-7 { fill: var(--c-7); stroke: var(--c-7); } .bubble-dot.c-7 { stroke: var(--anatomy-card); } .dendro-link[data-c="7"] { stroke: var(--c-7); } .dendro-leaf[data-c="7"], .plan-dot.c-7 { fill: var(--c-7); background: var(--c-7); }
