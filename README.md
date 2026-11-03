@@ -117,6 +117,21 @@ so the jury is just the lone tree again. Then scikit-learn's 100-tree forest
 how many trees must vote malignant to flag a biopsy, missing no cancer with as
 few false alarms as possible (33 of 100: 7 false alarms).
 
+## Level 10: The Sculptor's Relay
+
+Gradient boosting as carving. California's 20,640 census districts become a 3D
+statue of clay columns, one per 0.2° square of the map, as tall as the model's
+predicted house value, with pale plates at the true prices and red or blue
+where the clay is too high or too low. Boosting runs live in the browser on
+location alone, so every stroke (a small tree fitted to the residuals) is a set
+of rectangles on the map. The player strikes stroke by stroke (the first only
+reaches R² 0.05: it predicts a correction, not a price), predicts which
+learning rate makes the best statue in 300 strokes, then carves with each
+(0.01 never arrives, 1 overcorrects, the middle wins, as in the lesson's
+XGBoost sweep). The boss: on only 500 districts, stop carving at the right
+moment by watching a validation set, then see the test score slide after its
+peak, and how a big chisel with deep cuts memorises the 500 districts at once.
+
 ## Level 11: The Road Builder
 
 Support vector machines in three rounds. On an isometric table, the player

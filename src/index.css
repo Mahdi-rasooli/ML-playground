@@ -1460,3 +1460,21 @@ p {
 .importance-row { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .grove:focus { outline: none; }
 .grove:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Level 10 */
+.iso { --clay-high: #ff6a55; --clay-low: #5b8cff; }
+.iso[data-theme="light"] { --clay-high: #d2452f; --clay-low: #3e63dd; }
+.plan-dot.clay-high { background: var(--clay-high); }
+.plan-dot.clay-low { background: var(--clay-low); }
+.switch.inline { min-height: 0; gap: 6px; }
+.switch.inline input { width: 15px; height: 15px; }
+.mini-table { width: 100%; border-collapse: collapse; margin-block: 8px 12px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.mini-table th { text-align: left; font-weight: 500; color: var(--anatomy-mid); border-bottom: 1px solid var(--line); padding: 4px 6px; }
+.mini-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.mini-table tr[data-on] td { color: var(--accent); font-weight: 600; }
+.chisel-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-block: 8px; }
+.chisel-steps .dial-step { font-size: 12.5px; padding-inline: 2px; }
+.statue { height: min(62vh, 560px); min-height: 340px; }
+@media (max-width: 560px) {
+  .statue { height: 400px; min-height: 0; }
+}
