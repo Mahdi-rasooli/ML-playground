@@ -1,0 +1,154 @@
+{
+  "source": "Fuel consumption ratings 2014, Government of Canada open data",
+  "rows": 1067,
+  "fullFit": {
+    "slope": 39.13,
+    "intercept": 125.3
+  },
+  "cars": [
+    {
+      "name": "Acura Ilx Hybrid",
+      "engine": 1.5,
+      "co2": 136,
+      "test": false
+    },
+    {
+      "name": "Mini Cooper S Convertible",
+      "engine": 1.6,
+      "co2": 191,
+      "test": false
+    },
+    {
+      "name": "Volkswagen Passat",
+      "engine": 1.8,
+      "co2": 198,
+      "test": true
+    },
+    {
+      "name": "Audi Tts Coupe Quattro",
+      "engine": 2.0,
+      "co2": 237,
+      "test": false
+    },
+    {
+      "name": "Kia Soul",
+      "engine": 2.0,
+      "co2": 209,
+      "test": false
+    },
+    {
+      "name": "Mazda Mazda3 5-Door (Sil)",
+      "engine": 2.0,
+      "co2": 166,
+      "test": false
+    },
+    {
+      "name": "Kia Forte Koup",
+      "engine": 2.0,
+      "co2": 193,
+      "test": true
+    },
+    {
+      "name": "Chevrolet Orlando",
+      "engine": 2.4,
+      "co2": 244,
+      "test": false
+    },
+    {
+      "name": "Ford Fusion",
+      "engine": 2.5,
+      "co2": 205,
+      "test": false
+    },
+    {
+      "name": "Porsche Cayman",
+      "engine": 2.7,
+      "co2": 212,
+      "test": false
+    },
+    {
+      "name": "Cadillac Cts Sport Wagon",
+      "engine": 3.0,
+      "co2": 253,
+      "test": true
+    },
+    {
+      "name": "Porsche 911 Carrera 4",
+      "engine": 3.4,
+      "co2": 246,
+      "test": false
+    },
+    {
+      "name": "Ford Explorer Ffv",
+      "engine": 3.5,
+      "co2": 254,
+      "test": false
+    },
+    {
+      "name": "Volkswagen Routan",
+      "engine": 3.6,
+      "co2": 278,
+      "test": false
+    },
+    {
+      "name": "Ram Cargo Van Ffv",
+      "engine": 3.6,
+      "co2": 254,
+      "test": true
+    },
+    {
+      "name": "Gmc Acadia Awd",
+      "engine": 3.6,
+      "co2": 297,
+      "test": false
+    },
+    {
+      "name": "Nissan 370Z Roadster",
+      "engine": 3.7,
+      "co2": 262,
+      "test": false
+    },
+    {
+      "name": "Chevrolet Express 1500 Cargo",
+      "engine": 4.3,
+      "co2": 347,
+      "test": false
+    },
+    {
+      "name": "Mercedes-Benz S 550 4Matic Lwb",
+      "engine": 4.7,
+      "co2": 278,
+      "test": true
+    },
+    {
+      "name": "Jaguar Xk Convertible",
+      "engine": 5.0,
+      "co2": 301,
+      "test": false
+    },
+    {
+      "name": "Chevrolet Suburban",
+      "engine": 5.3,
+      "co2": 317,
+      "test": false
+    },
+    {
+      "name": "Gmc Sierra",
+      "engine": 5.3,
+      "co2": 292,
+      "test": false
+    },
+    {
+      "name": "Bentley Continental Gt Speed Convertible",
+      "engine": 6.0,
+      "co2": 380,
+      "test": true
+    },
+    {
+      "name": "Gmc Yukon Denali Xl Awd",
+      "engine": 6.2,
+      "co2": 354,
+      "test": false
+    }
+  ]
+}
