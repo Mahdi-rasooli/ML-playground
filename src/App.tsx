@@ -6,6 +6,7 @@ import { MapPage } from "./pages/MapPage";
 import { totalStars, useProgress } from "./store/progress";
 
 const Level01 = lazy(() => import("./levels/l01/Level01").then((module) => ({ default: module.Level01 })));
+const Level02 = lazy(() => import("./levels/l02/Level02").then((module) => ({ default: module.Level02 })));
 
 function Shell({ children }: { children: React.ReactNode }) {
   const theme = useProgress((state) => state.theme);
@@ -60,6 +61,14 @@ export default function App() {
             element={
               <Suspense fallback={<p className="muted">Building the machine…</p>}>
                 <Level01 />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/level/02"
+            element={
+              <Suspense fallback={<p className="muted">Building the machine…</p>}>
+                <Level02 />
               </Suspense>
             }
           />

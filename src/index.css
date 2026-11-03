@@ -701,3 +701,75 @@ p {
   font: 12.5px/1.55 var(--anatomy-mono);
   color: var(--anatomy-strong);
 }
+
+/* Level 02 */
+.plate-scene {
+  height: min(62vh, 560px);
+  min-height: 340px;
+  cursor: default;
+  touch-action: none;
+}
+.plate-scene[data-view="3d"] {
+  cursor: grab;
+}
+.jack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block: 10px;
+}
+.jack-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--anatomy-strong);
+  font-size: 14px;
+}
+.jack output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jack input[type="range"] {
+  width: 100%;
+  min-height: 28px;
+  accent-color: var(--accent);
+}
+.jack[data-disabled] {
+  opacity: 0.5;
+}
+.choice.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+.pick-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.pick-list .toggle {
+  align-items: flex-start;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.pick-list .toggle input {
+  margin-top: 3px;
+  flex: none;
+}
+.good-text {
+  color: var(--good);
+}
+.key-swatch[data-k="accent"] {
+  background: var(--accent);
+}
+.key-swatch[data-k="green"] {
+  background: var(--anatomy-green);
+}
+.key-swatch[data-k="purple"] {
+  background: #a36ee8;
+}
+@media (max-width: 560px) {
+  .plate-scene {
+    height: 400px;
+    min-height: 0;
+  }
+}

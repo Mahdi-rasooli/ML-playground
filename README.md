@@ -28,7 +28,22 @@ least-squares line.
 Stars: one for finishing, one for getting within 5% of the springs' energy,
 one for breaking the machine with a single car.
 
+## Level 02: The Spring Plate
+
+The same idea in 3D, with two features. Nineteen petrol cars stand as pegs
+over a floor marked with engine size and fuel use, and a plate hangs from them
+on springs. Seen from the side, the plate is level 01's line. Turned into 3D,
+the player tilts it with three jacks until every spring goes slack, predicts
+what the springs will do to the engine tilt (it falls to about zero, because
+fuel use was doing the work), tests the plate on new cars, and finishes with a
+detective round: finding the ethanol and diesel cars a plate of these two
+features can't explain.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
+
+Every level has three depths, chosen on the map or in Settings: **Explore**
+(no formulas), **Learn** (math one click away) and **Master** (math open, plus
+the course's scikit-learn code and numbers).
 
 ## Running it
 

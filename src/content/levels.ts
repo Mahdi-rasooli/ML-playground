@@ -20,7 +20,7 @@ export const WORLDS: World[] = [
     question: "Predicting a number",
     levels: [
       { id: "01", title: "Simple Linear Regression", machine: "The Spring Board", teaser: "Hang a rod on springs from 18 real cars and beat the springs at finding the best line.", playable: true },
-      { id: "02", title: "Multiple Linear Regression", machine: "The Spring Plate", teaser: "Two features at once: tilt a plate in 3D over a field of pegs.", playable: false },
+      { id: "02", title: "Multiple Linear Regression", machine: "The Spring Plate", teaser: "Turn the board into 3D, tilt a plate over a field of pegs, then hunt the cars it can't explain.", playable: true },
       { id: "03", title: "Polynomial Regression", machine: "The Flexible Strip", teaser: "Bend a strip through the pegs, then bet on the test round.", playable: false },
       { id: "04", title: "Non-Linear Regression", machine: "Template Cams", teaser: "Pick the right shape cartridge for China's GDP before you tune it.", playable: false },
     ],
