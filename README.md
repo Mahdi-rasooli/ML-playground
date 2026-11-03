@@ -56,6 +56,18 @@ search finish the job, including from a bad start where it gets lost. Then a
 time machine covers 2005–2014: every shape, fitted on the years before, badly
 misses the boom, and the best one predicts about half of 2014's GDP.
 
+## Level 05: The Neighbourhood Board
+
+The first classification level. Eight hundred real telecom customers stand as
+coloured pins on a table, placed by income and by education level (five
+streets), and a new customer is a puck the player drags around. Strings run
+to the K nearest pins and a ballot box shows their vote. The table starts in
+raw units, so all five streets are squashed into one; a stretch lever scales
+education until it gets a fair say, and the practice score rises from 28% to
+34%. The player then chooses K with a memory score and a practice score
+(cross-validation), predicts what K = 1 really scores on new customers, and
+sees why choosing K by peeking at the test set reports luck.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**
