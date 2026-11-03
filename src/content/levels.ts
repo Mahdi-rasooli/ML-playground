@@ -32,7 +32,7 @@ export const WORLDS: World[] = [
     levels: [
       { id: "05", title: "k-Nearest Neighbours", machine: "The Neighbourhood Board", teaser: "Strings reach out from a new customer to the K nearest, who vote. Stretch the map, then choose K without peeking.", playable: true },
       { id: "06", title: "Decision Trees", machine: "The Sorting Machine", teaser: "Patients roll like marbles through question gates into bins. Place the gates so every bin holds one drug.", playable: true },
-      { id: "07", title: "Logistic Regression", machine: "The Descent Hill", teaser: "Roll a ball down the log-loss landscape in 3D, then set the threshold.", playable: false },
+      { id: "07", title: "Logistic Regression", machine: "The Descent Hill", teaser: "Walk a ball down the log-loss hill in 3D, then decide which customers get an offer before you learn who left.", playable: true },
       { id: "08", title: "Linear vs Logistic", machine: "Twin Machines", teaser: "One extreme customer breaks one machine and not the other.", playable: false },
       { id: "11", title: "Support Vector Machines", machine: "The Road Builder", teaser: "Build the widest road, then lift the table into 3D to split the unsplittable.", playable: false },
     ],

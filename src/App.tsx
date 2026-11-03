@@ -12,6 +12,7 @@ const LEVELS = {
   "04": lazy(() => import("./levels/l04/Level04").then((module) => ({ default: module.Level04 }))),
   "05": lazy(() => import("./levels/l05/Level05").then((module) => ({ default: module.Level05 }))),
   "06": lazy(() => import("./levels/l06/Level06").then((module) => ({ default: module.Level06 }))),
+  "07": lazy(() => import("./levels/l07/Level07").then((module) => ({ default: module.Level07 }))),
 };
 
 function Shell({ children }: { children: React.ReactNode }) {

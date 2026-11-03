@@ -79,6 +79,17 @@ scikit-learn grows), ranks every feature's best first question, and sorts 59
 of 60 new patients; the one miss sits just past a threshold placed halfway
 across an empty gap.
 
+## Level 07: The Descent Hill
+
+Two machines. First, a 3D log-loss landscape for one feature (tenure): the
+player picks a learning rate and steps a ball downhill with gradient descent,
+watching the probability curve bend into shape beside it. 0.01 crawls, 1
+reaches the valley floor in 12 steps, 10 bounces and 20 ends higher than it
+started. Second, an isometric churn gauge: 40 unseen customers stacked by
+their predicted chance of leaving, and a gate the player slides to decide who
+gets a retention offer, before learning who actually left. A line near the
+break-even point (20%) saves twice as much as the default 50%.
+
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**

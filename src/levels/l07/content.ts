@@ -1,0 +1,56 @@
+export const COPY = {
+  title: "The Descent Hill",
+  lesson: "Lesson 07 · Logistic Regression",
+  intro: {
+    heading: "Who is about to leave?",
+    body: [
+      "A phone company wants to know which customers are about to leave (\"churn\") while there's still time to keep them with an offer. Logistic regression doesn't answer yes or no. It gives each customer a probability of leaving.",
+      "First you'll see how it learns. There's no formula for the best weights this time, so the machine has to walk downhill to find them, one step at a time. Then you'll use its probabilities to decide who gets an offer.",
+    ],
+    start: "Climb the hill",
+  },
+  descent: {
+    heading: "Walk down the hill",
+    body: "The landscape is log loss, the model's penalty for every customer, for each weight on tenure (months as a customer) and each bias. The ball is the current model. Each step moves it downhill by the slope under it, times the learning rate: the length of the step.",
+    task: "Reach the valley floor within 30 steps. Choose a learning rate, then step.",
+    rate: "Learning rate",
+    one: "Take 1 step",
+    ten: "Take 10 steps",
+    reset: "Start again",
+    reached: "The ball reached the valley floor. That's a star.",
+    over: "Out of steps. Start again and try another learning rate.",
+    rising: "The penalty went up: the step was so long it jumped clean over the valley.",
+    next: "Use the probabilities",
+  },
+  predict: {
+    heading: "Predict before you look",
+    body: "Here is the full model, using seven features, on 40 customers it has never seen; 15 of them really left. If the company only makes an offer when the chance of leaving is at least 50%, how many of the 15 leavers will it catch?",
+    options: ["About 14", "About 8", "About 4"],
+    answer: 2,
+  },
+  line: {
+    heading: "Where do you draw the line?",
+    right: "You called it: 4 of 15.",
+    wrong: "It's only 4 of 15.",
+    body: "At 50% the model is cautious, so every customer it flags really leaves, but it misses most leavers. Now you set the line. Every customer to the right of the gate gets an offer.",
+    costs: "A customer who leaves costs the company $500. An offer costs $100, and we'll assume it always keeps a leaver who gets one. You'll only learn who really left after you lock the line.",
+    lock: "Lock the line and reveal who left",
+  },
+  reveal: {
+    heading: "Next month: who really left",
+    good: "Your line was close to the break-even point. That's a star.",
+    hint: "The best line sits where an offer pays for itself on average: chance of leaving × $500 > $100, so flag anyone above 20%.",
+    explain: "Accuracy falls as you lower the line, yet the money saved goes up. The right threshold depends on what each kind of mistake costs, and only a model that gives probabilities lets you choose it.",
+    finish: "Finish level",
+  },
+  done: {
+    heading: "Level complete",
+    lines: [
+      "Logistic regression is a weighted sum squashed into a probability by the S-shaped sigmoid.",
+      "With no formula for the best weights, gradient descent walks downhill on the log loss. The learning rate decides whether it crawls, arrives, or overshoots.",
+      "A probability is more useful than a yes or no: you choose the threshold by what each mistake costs.",
+    ],
+    map: "Back to the map",
+    replay: "Play again",
+  },
+};
