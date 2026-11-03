@@ -78,3 +78,9 @@ python scripts/prepare_fuel.py path/to/Machine_Learning/lessons/01-simple-linear
 `.claude/skills/anatomy` holds the Anatomy skill, so Claude Code sessions in
 this repository can use it to design new machines. Its examples are not
 copied; see `.claude/skills/anatomy/UPSTREAM.md`.
+
+## Publishing
+
+`.github/workflows/deploy.yml` lints, builds and publishes the site to
+GitHub Pages on every push to `main`. Turn it on once in the repository's
+**Settings → Pages → Source: GitHub Actions**.
