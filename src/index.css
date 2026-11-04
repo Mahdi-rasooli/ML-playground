@@ -1591,3 +1591,29 @@ p {
 .star-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .search { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--anatomy-mid); margin-block: 8px; }
 .search input { min-height: 40px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--anatomy-strong); font: inherit; }
+
+/* Level 16 */
+.iso { --you: #f5b942; --them: #6b9bff; }
+.iso[data-theme="light"] { --you: #c98a0b; --them: #3e63dd; }
+.rating.you > .iso-top { fill: var(--you); }
+.rating.you > .iso-shade, .rating.you > .iso-fill { fill: color-mix(in srgb, var(--you) 55%, var(--anatomy-card)); }
+.rating.them > .iso-top { fill: var(--them); }
+.rating.them > .iso-shade, .rating.them > .iso-fill { fill: color-mix(in srgb, var(--them) 55%, var(--anatomy-card)); }
+.rating-label { font-size: 11px; fill: var(--anatomy-strong); font-variant-numeric: tabular-nums; font-weight: 600; }
+.card-movie { font-size: 9.5px; fill: var(--anatomy-mid); }
+.card-name { font-size: 13px; fill: var(--anatomy-hi); font-weight: 600; }
+.dial-label { font-size: 10px; fill: var(--anatomy-mid); }
+.dial-value { font-size: 16px; fill: var(--anatomy-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
+.needle { stroke-width: 3px; stroke-linecap: round; }
+.needle-hub { fill: var(--anatomy-strong); }
+.stranger-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-block: 8px; }
+.stranger { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--anatomy-text); font: inherit; cursor: pointer; text-align: left; }
+.stranger[aria-pressed="true"] { border-color: var(--accent); }
+.stranger[data-best] { background: color-mix(in srgb, var(--good) 14%, transparent); }
+.stranger-ratings { font: 12px/1.3 var(--anatomy-mono); color: var(--anatomy-mid); }
+.stranger-sim { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--anatomy-strong); }
+.histogram { display: block; width: 100%; max-width: 360px; margin-block: 6px; }
+.hist-bar { fill: var(--anatomy-mid); opacity: 0.6; }
+.hist-bar[data-top] { fill: var(--accent); opacity: 1; }
+.link-like { background: none; border: none; padding: 0; color: var(--anatomy-strong); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.rec-why { grid-column: 2 / -1; font-size: 12px; color: var(--anatomy-mid); }

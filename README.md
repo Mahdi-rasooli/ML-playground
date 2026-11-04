@@ -188,6 +188,20 @@ similarity in the browser and shows the lesson's exact top 20, sixteen of them
 tied on the same genres and ordered by popularity. Last, the player rates
 their own movies and hears their own mix.
 
+## Level 16: Taste Twins
+
+Collaborative filtering with a match meter. On a card table, the listener's
+five ratings stand as columns next to a real MovieLens stranger's, with a dial
+showing their similarity. Over three rounds the player picks the stranger
+whose taste matches best: the closest twin rates everything lower but in the
+same order (Pearson ignores the scale), and a perfect +1 from only three shared
+movies loses to a 0.83 from five once similarity is weighted by evidence. A
+histogram of all 3,384 comparable users shows the artefact spikes; the browser
+picks the same 50 neighbours as the lesson. After predicting how many of level
+15's recommendations reappear (none), the player sees the lesson's top 10 and
+who rated each, then slides away the listener's ratings to reach the cold
+start: with fewer than three, nobody can be compared.
+
 ## Level 11: The Road Builder
 
 Support vector machines in three rounds. On an isometric table, the player

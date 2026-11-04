@@ -62,7 +62,7 @@ export const WORLDS: World[] = [
     question: "Predicting what you will like",
     levels: [
       { id: "15", title: "Content-Based Filtering", machine: "The Taste Mixing Desk", teaser: "Play rated movies into a genre mixing desk, weigh rare genres, and see why sixteen movies tie for first place.", playable: true },
-      { id: "16", title: "Collaborative Filtering", machine: "Taste Twins", teaser: "Find strangers whose ratings match yours.", playable: false },
+      { id: "16", title: "Collaborative Filtering", machine: "Taste Twins", teaser: "Find your taste twins among 42,000 strangers with a match meter, then see that they recommend nothing the genre desk did.", playable: true },
     ],
   },
 ];
