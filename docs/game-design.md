@@ -138,3 +138,23 @@ the same level side by side. Other choices that keep it open to everyone:
 English first. Layout uses CSS logical properties (`margin-inline`,
 `inset-inline`) and all of a level's text lives in one `content.ts`, so a
 Persian (right-to-left) translation is a content job, not a rewrite.
+
+## As built
+
+All sixteen levels are playable. Where the build differs from the plan above:
+
+- **Every level checks its numbers** against the lesson's scikit-learn or SciPy
+  results; the data scripts in `scripts/` print them.
+- **Algorithms run in the browser** where the data allows it: boosting on
+  location (10), k-means (12), agglomerative clustering (13), DBSCAN (14), the
+  content-based scores over all 34,208 movies (15) and the user similarities
+  (16). Level 10's trees and level 14's HDBSCAN differ slightly from the
+  lesson's; each level says so on its last screen.
+- **Level 12's trap** is won with a magnet that pulls no filings: on the
+  lesson's tidy blobs, plain k-means escapes almost every other bad start (one
+  in 1,500 random starts gets stuck, offered as "Show me one").
+- **Level 13's table** is drawn from higher overhead than the others, so that
+  distances on screen match the distances the merges use.
+- **Level 16's recommendations** are the lesson's own result: the neighbours'
+  full histories run to hundreds of thousands of ratings, too many to ship.
+  The similarities and the choice of the 50 neighbours are computed live.

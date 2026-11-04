@@ -8,6 +8,16 @@ into a working machine whose physics *is* the algorithm. You solve the problem
 by hand first, then watch the machine solve it, then test the answer on data
 it has never seen.
 
+All sixteen lessons are playable, in five worlds:
+
+| World | Levels |
+|---|---|
+| Regression Valley | 01 Spring Board · 02 Spring Plate · 03 Flexible Strip · 04 Template Cams |
+| Classification Cliffs | 05 Neighbourhood Board · 06 Sorting Machine · 07 Descent Hill · 08 Twin Machines · 11 Road Builder |
+| Ensemble Forest | 09 Jury of Trees · 10 Sculptor's Relay |
+| Cluster Archipelago | 12 Magnet Table · 13 Family Tree · 14 Crowd Detector |
+| Recommender Station | 15 Taste Mixing Desk · 16 Taste Twins |
+
 ## Level 01: The Spring Board
 
 Eighteen real cars from the Canadian fuel consumption dataset hang as pegs on
@@ -132,6 +142,18 @@ XGBoost sweep). The boss: on only 500 districts, stop carving at the right
 moment by watching a validation set, then see the test score slide after its
 peak, and how a big chisel with deep cuts memorises the 500 districts at once.
 
+## Level 11: The Road Builder
+
+Support vector machines in three rounds. On an isometric table, the player
+turns and slides a road between two made-up towns; it widens until its kerbs
+touch the nearest houses, which glow as support vectors, and the goal is the
+widest road (the hard-margin SVM, 2.80 wide, held by three houses). Then a
+ring of points around another, which no straight road can split: the player
+lifts the table onto a 3D bowl and slides a flat sheet between them, and the
+cut shows up as a circle back on the table, which is the kernel trick.
+Finally, real biopsies: an RBF and a linear SVM tie at 132 of 137, both
+catching all 47 malignant samples, so the simpler one wins.
+
 ## Level 12: The Magnet Table
 
 K-means as magnets over iron filings. 1,000 of the lesson's generated points
@@ -202,18 +224,6 @@ picks the same 50 neighbours as the lesson. After predicting how many of level
 who rated each, then slides away the listener's ratings to reach the cold
 start: with fewer than three, nobody can be compared.
 
-## Level 11: The Road Builder
-
-Support vector machines in three rounds. On an isometric table, the player
-turns and slides a road between two made-up towns; it widens until its kerbs
-touch the nearest houses, which glow as support vectors, and the goal is the
-widest road (the hard-margin SVM, 2.80 wide, held by three houses). Then a
-ring of points around another, which no straight road can split: the player
-lifts the table onto a 3D bowl and slides a flat sheet between them, and the
-cut shows up as a circle back on the table, which is the kernel trick.
-Finally, real biopsies: an RBF and a linear SVM tie at 132 of 137, both
-catching all 47 malignant samples, so the simpler one wins.
-
 The plan for all sixteen levels is in [docs/game-design.md](docs/game-design.md).
 
 Every level has three depths, chosen on the map or in Settings: **Explore**
@@ -243,9 +253,10 @@ progress is saved in the browser.
 ```
 src/
 ├── iso/              Anatomy kit: camera, solids, lathe parts, styles
-├── levels/l01/       model.ts (data, fit, spring physics), board.ts (the
-│                     machine's geometry), SpringBoard.tsx, CostBowl.tsx,
-│                     Level01.tsx (the game flow), content.ts (all text)
+├── levels/lNN/       One folder per level: model.ts (data and the
+│                     algorithm), the machine's drawing, LevelNN.tsx (the
+│                     game flow) and content.ts (all of its text)
+├── machines/         The pegboard shared by the regression levels
 ├── pages/MapPage.tsx The world map
 ├── content/levels.ts Worlds and levels
 ├── store/            Saved stars and theme
@@ -257,11 +268,34 @@ content change.
 
 ### Data
 
-`src/data/fuel.json` is built from the course's lesson 01 CSV:
+Every dataset in `src/data/` is built from the course's own files by a script
+in `scripts/`, which also prints the numbers the lesson reports so they can be
+checked. `L` is the path to the course's `lessons/` folder.
+
+| Levels | Script | Input |
+|---|---|---|
+| 01, 03 | `prepare_fuel.py` | `L/01-simple-linear-regression/data/FuelConsumption.csv` |
+| 02 | `prepare_plate.py` | `L/02-multiple-linear-regression/data/FuelConsumption.csv` |
+| 04 | `prepare_gdp.py` | `L/04-non-linear-regression/data/china_gdp.csv` |
+| 05 | `prepare_customers.py` | `L/05-k-nearest-neighbours/data/teleCust1000t.csv` |
+| 06 | `prepare_drugs.py` | `L/06-decision-trees/data/drug200.csv` |
+| 07 | `prepare_churn.py` | `L/07-logistic-regression/data/ChurnData.csv` |
+| 08 | `prepare_twins.py` | none: the lesson's points are generated |
+| 09 | `prepare_forest.py` | `L/09-random-forest/data/breast_cancer.csv` |
+| 10 | `prepare_boost.py` | `L/10-xgboost/data/california_housing.csv` |
+| 11 | `prepare_svm.py` | `L/11-support-vector-machines/data/cell_samples.csv` |
+| 12 | `prepare_kmeans.py` | `L/12-k-means-clustering/data/Cust_Segmentation.csv` |
+| 13 | `prepare_hier.py` | `L/13-hierarchical-clustering/data/cars_clus.csv` |
+| 14 | `prepare_dbscan.py` | `L/14-dbscan/data/weather-stations20140101-20141231.csv` |
+| 15, 16 | `prepare_movies.py`, then `prepare_cf.py` | `L/15-content-based-recommender/data` (the folder) |
 
 ```bash
 python scripts/prepare_fuel.py path/to/Machine_Learning/lessons/01-simple-linear-regression/data/FuelConsumption.csv
 ```
+
+Where a level runs the algorithm itself in the browser (boosting in 10, the
+clustering in 12–14, both recommenders), it was checked against scikit-learn
+or SciPy; any difference is stated on the level's last screen.
 
 ### The Anatomy skill
 
