@@ -52,6 +52,31 @@ agg = agg[(agg["n"] >= 10) & (~agg.index.isin(input_ids))].sort_values(["score",
 top10 = agg.head(10)
 
 users = matrix.loc[candidates]
+row_of = {u: i for i, u in enumerate(users.index)}
+
+# Three rounds of the twin game, each four real users, chosen by rule so the
+# choice is reproducible. Round 1: the closest match rates everything lower
+# than the input user but in the same order. Round 2: a user who shares only
+# three movies and correlates perfectly, against one who shares all five.
+# Round 3: four users who share all five, spread across the range.
+full = similarity[n_common == 5]
+five = users.loc[full.index]
+offset = (input_ratings.values - five.values).mean(axis=1)
+harsh = full[(full > 0.95) & (offset >= 0.75)].sort_values(ascending=False).index[0]
+gap = pd.Series(np.abs(five.values - input_ratings.values).mean(axis=1), index=full.index)
+close_numbers = gap[full < 0.5].idxmin()
+middling = full[(full > 0.4) & (full < 0.7)].index[:2]
+three_perfect = similarity[(n_common == 3) & (pearson > 0.9999)].index[0]
+strong = full[(full > 0.8) & (full < 0.9)].index[0]
+others = full[(full > 0.2) & (full < 0.5)].index[:2]
+spread = [full[(full > lo) & (full < hi)].index[3] for lo, hi in ((0.9, 0.97), (0.6, 0.75), (0.1, 0.3), (-0.6, -0.2))]
+rounds = [
+    [harsh, close_numbers, *middling],
+    [three_perfect, strong, *others],
+    spread,
+]
+order = np.random.default_rng(16)
+rounds = [[row_of[u] for u in order.permutation(r)] for r in rounds]
 out = {
     "input": [{"title": t, "rating": r, "movieId": mid} for (t, r), mid in zip(user, input_ids)],
     "users": {
@@ -59,6 +84,7 @@ out = {
         "ratings": [[None if pd.isna(v) else float(v) for v in row] for row in users.values],
         "mean": [round(float(means[u]), 4) for u in users.index],
     },
+    "rounds": rounds,
     "neighbours": [int(u) for u in top.index],
     "similarities": [round(float(v), 5) for v in top.values],
     "recommendations": [
