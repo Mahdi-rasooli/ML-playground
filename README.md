@@ -175,6 +175,19 @@ switches to HDBSCAN's answer, which handles the dense south and the sparse
 north in one run. DBSCAN runs in the browser and gives exactly scikit-learn's
 labels.
 
+## Level 15: The Taste Mixing Desk
+
+Content-based recommendation as a mixing desk with one fader per genre. The
+player plays the lesson's listener's five rated movies into the desk: each
+pushes its genres up or pulls them down by how far its rating sits from the
+listener's 4.0 average (after first predicting that Animation lands exactly at
+zero, where Toy Story and Akira cancel). Turning the centring off shows why it
+matters; rarity pots raise rare genres by their IDF weight. After predicting
+the first pick, the desk scores all 34,208 MovieLens movies by cosine
+similarity in the browser and shows the lesson's exact top 20, sixteen of them
+tied on the same genres and ordered by popularity. Last, the player rates
+their own movies and hears their own mix.
+
 ## Level 11: The Road Builder
 
 Support vector machines in three rounds. On an isometric table, the player
